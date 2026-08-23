@@ -40,9 +40,13 @@ class ConditionTile extends StatelessWidget {
             color: selected ? palette.surfaceContainer : palette.surface,
             borderRadius: BorderRadius.circular(AppRadius.lg),
             border: Border.all(
-              color: selected ? Colors.transparent : palette.surfaceHigh,
+              color: selected
+                  ? palette.primary.withOpacity(0.45)
+                  : (palette.isDark
+                      ? palette.outlineVariant
+                      : palette.surfaceHigh),
             ),
-            boxShadow: selected ? null : AppShadows.ambient,
+            boxShadow: selected ? null : AppShadows.cardOf(palette),
           ),
           child: Row(
             children: [

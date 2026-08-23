@@ -13,6 +13,8 @@ enum DietTag {
   traditional,
   lowCarb,
   highFiber,
+  keto,
+  sugarFree,
 }
 
 extension DietTagX on DietTag {
@@ -34,6 +36,10 @@ extension DietTagX on DietTag {
         return 'Low Carb';
       case DietTag.highFiber:
         return 'High Fiber';
+      case DietTag.keto:
+        return 'Keto';
+      case DietTag.sugarFree:
+        return 'Sugar-free';
     }
   }
 
@@ -55,6 +61,10 @@ extension DietTagX on DietTag {
         return 'قليل الكربوهيدرات';
       case DietTag.highFiber:
         return 'غني بالألياف';
+      case DietTag.keto:
+        return 'كيتو';
+      case DietTag.sugarFree:
+        return 'خالية من السكر';
     }
   }
 
@@ -78,6 +88,10 @@ extension DietTagX on DietTag {
         return '🥑';
       case DietTag.highFiber:
         return '🌾';
+      case DietTag.keto:
+        return '🥑';
+      case DietTag.sugarFree:
+        return '🚫🍬';
     }
   }
 
@@ -99,6 +113,10 @@ extension DietTagX on DietTag {
         return AppColors.success;
       case DietTag.highFiber:
         return AppColors.carbs;
+      case DietTag.keto:
+        return AppColors.success;
+      case DietTag.sugarFree:
+        return AppColors.accent;
     }
   }
 }

@@ -17,6 +17,8 @@ class AppColors {
   static const Color accentSoft = Color(0xFFFFDDB0);
 
   // Neutrals
+  /// Warm sand. DESIGN.md's mint `#F5FBF5` is intentionally not used — see
+  /// the note on `AppPalette`.
   static const Color background = Color(0xFFFAF7F2);
   static const Color surface = Color(0xFFFFFFFF);
   static const Color surfaceAlt = Color(0xFFEFF5F0);

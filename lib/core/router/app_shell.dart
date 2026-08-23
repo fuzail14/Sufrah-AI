@@ -80,7 +80,12 @@ class _NavBar extends StatelessWidget {
       decoration: BoxDecoration(
         color: palette.surface,
         borderRadius: AppRadius.sheet,
-        boxShadow: AppShadows.navBar,
+        border: palette.isDark
+            ? Border(
+                top: BorderSide(color: palette.outlineVariant.withOpacity(0.25)),
+              )
+            : null,
+        boxShadow: AppShadows.navOf(palette),
       ),
       child: Padding(
         padding: EdgeInsets.only(
@@ -142,8 +147,10 @@ class _NavButton extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 220),
           curve: Curves.easeOutCubic,
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.lg,
+          padding: EdgeInsets.symmetric(
+            horizontal: Directionality.of(context) == TextDirection.rtl
+                ? AppSpacing.sm
+                : AppSpacing.lg,
             vertical: AppSpacing.xs,
           ),
           decoration: BoxDecoration(

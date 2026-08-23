@@ -7,6 +7,7 @@ import '../../../../core/domain/entities/macro_set.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/ltr_text.dart';
 import '../../domain/nutrition_targets.dart';
 
 /// The day's energy against target as a ring, with the three macros as
@@ -44,7 +45,8 @@ class DailyTargetsCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: palette.surface,
         borderRadius: AppRadius.card,
-        boxShadow: AppShadows.ambient,
+        border: Border.fromBorderSide(palette.hairline),
+        boxShadow: AppShadows.cardOf(palette),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,6 +56,8 @@ class DailyTargetsCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: AppTypography.bodyLg.copyWith(color: palette.ink),
                 ),
               ),
@@ -128,6 +132,8 @@ class _RegenerateButton extends StatelessWidget {
               const SizedBox(width: 6),
               Text(
                 label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: AppTypography.labelSm.copyWith(color: palette.primary),
               ),
             ],
@@ -166,19 +172,25 @@ class _CalorieRing extends StatelessWidget {
         builder: (context, value, _) => CustomPaint(
           painter: _RingPainter(
             progress: value,
-            track: palette.surfaceContainer,
-            color: overTarget ? palette.saffron : palette.primaryContainer,
+            track: palette.isDark
+                ? palette.primaryContainer.withOpacity(0.2)
+                : palette.surfaceContainer,
+            color: overTarget
+                ? palette.saffron
+                : (palette.isDark
+                    ? palette.primary
+                    : palette.primaryContainer),
           ),
           child: Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
+                LtrText(
                   _grouped(calories),
                   style: AppTypography.numeralXl.copyWith(color: palette.ink),
                 ),
                 const SizedBox(height: AppSpacing.xxs),
-                Text(
+                LtrText(
                   '/ ${_grouped(target)} $kcalLabel',
                   style:
                       AppTypography.labelSm.copyWith(color: palette.outline),
@@ -280,7 +292,7 @@ class _MacroMeter extends StatelessWidget {
                 style: AppTypography.labelSm.copyWith(color: palette.outline),
               ),
             ),
-            Text(
+            LtrText(
               '${grams.round()}g',
               style: AppTypography.numeralBody.copyWith(color: palette.ink),
             ),
@@ -296,7 +308,8 @@ class _MacroMeter extends StatelessWidget {
             builder: (context, value, _) => LinearProgressIndicator(
               value: value,
               minHeight: 6,
-              backgroundColor: color.withOpacity(0.1),
+              backgroundColor:
+                  color.withOpacity(palette.isDark ? 0.15 : 0.1),
               valueColor: AlwaysStoppedAnimation<Color>(color),
             ),
           ),

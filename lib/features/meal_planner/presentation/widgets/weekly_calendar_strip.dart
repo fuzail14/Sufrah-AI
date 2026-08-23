@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -41,7 +41,8 @@ class WeeklyCalendarStrip extends StatelessWidget {
       decoration: BoxDecoration(
         color: palette.surface,
         borderRadius: BorderRadius.circular(AppRadius.lg),
-        boxShadow: AppShadows.ambient,
+        border: Border.fromBorderSide(palette.hairline),
+        boxShadow: AppShadows.cardOf(palette),
       ),
       child: Row(
         children: [
@@ -84,8 +85,7 @@ class _DayCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final locale = isAr ? 'ar' : 'en';
-    final weekday = DateFormat('EEE', locale).format(date);
+    final weekday = _weekdayLabel(date, isAr);
     final foreground = selected ? palette.onPrimary : palette.inkSecondary;
 
     return Semantics(
@@ -110,21 +110,27 @@ class _DayCell extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    isAr ? weekday : weekday.toUpperCase(),
+                    weekday,
                     maxLines: 1,
-                    overflow: TextOverflow.clip,
-                    style: AppTypography.labelSm.copyWith(
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.forLocale(
+                      AppTypography.labelSm,
+                      isAr: isAr,
+                    ).copyWith(
                       color: foreground,
                       letterSpacing: isAr ? 0 : 0.6,
                     ),
                   ),
                   const SizedBox(height: AppSpacing.xxs),
-                  Text(
-                    DateFormat('d', locale).format(date),
-                    style: AppTypography.bodyLg.copyWith(
-                      color: foreground,
-                      fontWeight:
-                          selected ? FontWeight.w600 : FontWeight.w500,
+                  Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: Text(
+                      DateFormat('d').format(date),
+                      style: AppTypography.bodyLg.copyWith(
+                        color: foreground,
+                        fontWeight:
+                            selected ? FontWeight.w600 : FontWeight.w500,
+                      ),
                     ),
                   ),
                 ],
@@ -145,5 +151,23 @@ class _DayCell extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// Seven equal cells cannot fit `السبت`. Single Arabic letters keep the
+  /// Saudi week (Saturday first) readable once the row mirrors in RTL.
+  static String _weekdayLabel(DateTime date, bool isAr) {
+    if (!isAr) {
+      return DateFormat('EEE', 'en').format(date).toUpperCase();
+    }
+    return switch (date.weekday) {
+      DateTime.saturday => 'س',
+      DateTime.sunday => 'ح',
+      DateTime.monday => 'ن',
+      DateTime.tuesday => 'ث',
+      DateTime.wednesday => 'ر',
+      DateTime.thursday => 'خ',
+      DateTime.friday => 'ج',
+      _ => '',
+    };
   }
 }

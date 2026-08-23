@@ -115,4 +115,8 @@ class AppTypography {
     fontWeight: FontWeight.w500,
     fontFeatures: _tabular,
   );
+
+  /// Tight Latin tracking collides with Arabic letterforms and diacritics.
+  static TextStyle forLocale(TextStyle style, {required bool isAr}) =>
+      isAr ? style.copyWith(letterSpacing: 0) : style;
 }

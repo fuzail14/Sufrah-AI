@@ -65,21 +65,34 @@ class CookingStepTile extends StatelessWidget {
           Expanded(
             child: Padding(
               padding: EdgeInsets.only(bottom: isLast ? 0 : AppSpacing.xl),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    step.instruction(isAr),
-                    style: AppTypography.bodyMd
-                        .copyWith(color: palette.inkSecondary),
-                  ),
-                  if (step.hasTimer) ...[
-                    const SizedBox(height: AppSpacing.xs),
-                    _TimerChip(
-                      label: '${step.timerMinutes} $minLabel',
+              child: Container(
+                padding: palette.isDark
+                    ? const EdgeInsets.all(AppSpacing.md)
+                    : EdgeInsets.zero,
+                decoration: palette.isDark
+                    ? BoxDecoration(
+                        color: palette.surfaceContainer,
+                        borderRadius:
+                            BorderRadius.circular(AppRadius.lg),
+                        border: Border.fromBorderSide(palette.hairline),
+                      )
+                    : null,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      step.instruction(isAr),
+                      style: AppTypography.bodyMd
+                          .copyWith(color: palette.inkSecondary),
                     ),
+                    if (step.hasTimer) ...[
+                      const SizedBox(height: AppSpacing.xs),
+                      _TimerChip(
+                        label: '${step.timerMinutes} $minLabel',
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ),

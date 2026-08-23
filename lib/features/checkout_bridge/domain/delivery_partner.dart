@@ -66,4 +66,23 @@ extension DeliveryPartnerX on DeliveryPartner {
         return null;
     }
   }
+
+  /// Public Saudi storefront. Sufrah does not place the order — this is the
+  /// hand-off so the shopper can finish checkout in the partner's app or site.
+  Uri storeUrl({required bool isAr}) {
+    switch (this) {
+      case DeliveryPartner.noon:
+        return Uri.parse(
+          isAr
+              ? 'https://www.noon.com/saudi-ar/grocery/'
+              : 'https://www.noon.com/saudi-en/grocery/',
+        );
+      case DeliveryPartner.hungerStation:
+        return Uri.parse(
+          isAr
+              ? 'https://hungerstation.com/sa-ar'
+              : 'https://hungerstation.com/sa-en',
+        );
+    }
+  }
 }

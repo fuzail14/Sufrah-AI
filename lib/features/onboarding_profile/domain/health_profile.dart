@@ -54,8 +54,22 @@ extension ProfileTypeX on ProfileType {
   }
 }
 
-/// Medical conditions available when the Patient archetype is chosen.
-enum HealthCondition { diabetes, hypertension, celiac, highCholesterol }
+/// How a restriction is grouped on the onboarding list.
+enum ConditionGroup { medical, diet, allergy }
+
+/// Medical conditions, lifestyle diets and the two allergies most often
+/// reported in Saudi kitchens. Custom free-text allergies live on
+/// [UserProfile], not here.
+enum HealthCondition {
+  diabetes,
+  hypertension,
+  celiac,
+  highCholesterol,
+  keto,
+  sugarFree,
+  peanutFree,
+  tahiniFree,
+}
 
 extension HealthConditionX on HealthCondition {
   String label(bool isAr) {
@@ -68,6 +82,14 @@ extension HealthConditionX on HealthCondition {
         return isAr ? 'حساسية القمح (سيلياك)' : 'Celiac / Gluten';
       case HealthCondition.highCholesterol:
         return isAr ? 'ارتفاع الكوليسترول' : 'High Cholesterol';
+      case HealthCondition.keto:
+        return isAr ? 'كيتو' : 'Keto';
+      case HealthCondition.sugarFree:
+        return isAr ? 'خالية من السكر' : 'Sugar-free';
+      case HealthCondition.peanutFree:
+        return isAr ? 'خالٍ من الفول السوداني' : 'Peanut-free';
+      case HealthCondition.tahiniFree:
+        return isAr ? 'خالٍ من الطحينة / السمسم' : 'Tahini / sesame-free';
     }
   }
 
@@ -81,6 +103,22 @@ extension HealthConditionX on HealthCondition {
         return isAr ? 'خالٍ من الغلوتين' : 'Strictly gluten-free';
       case HealthCondition.highCholesterol:
         return isAr ? 'قليل الدهون المشبعة' : 'Low saturated fat';
+      case HealthCondition.keto:
+        return isAr
+            ? 'أقل من ٢٥ جم كربوهيدرات في الحصة'
+            : 'Under 25g carbs per serving';
+      case HealthCondition.sugarFree:
+        return isAr
+            ? 'بدون تمر أو عسل أو سكر مضاف'
+            : 'No dates, honey or added sugar';
+      case HealthCondition.peanutFree:
+        return isAr
+            ? 'يستبعد الفول السوداني ومنتجاته'
+            : 'Excludes peanuts and peanut products';
+      case HealthCondition.tahiniFree:
+        return isAr
+            ? 'يستبعد الطحينة والسمسم (حساسية شائعة)'
+            : 'Excludes tahini, tahnia and sesame';
     }
   }
 
@@ -94,6 +132,30 @@ extension HealthConditionX on HealthCondition {
         return Symbols.grass;
       case HealthCondition.highCholesterol:
         return Symbols.water_drop;
+      case HealthCondition.keto:
+        return Symbols.nutrition;
+      case HealthCondition.sugarFree:
+        return Symbols.no_food;
+      case HealthCondition.peanutFree:
+        return Symbols.allergy;
+      case HealthCondition.tahiniFree:
+        return Symbols.spa;
+    }
+  }
+
+  ConditionGroup get group {
+    switch (this) {
+      case HealthCondition.keto:
+      case HealthCondition.sugarFree:
+        return ConditionGroup.diet;
+      case HealthCondition.peanutFree:
+      case HealthCondition.tahiniFree:
+        return ConditionGroup.allergy;
+      case HealthCondition.diabetes:
+      case HealthCondition.hypertension:
+      case HealthCondition.celiac:
+      case HealthCondition.highCholesterol:
+        return ConditionGroup.medical;
     }
   }
 }
@@ -106,6 +168,7 @@ class UserProfile {
     this.name = 'Mubarak',
     this.type,
     this.conditions = const {},
+    this.customAllergies = const [],
   });
 
   /// Stands in for the account name a real sign-in would supply.
@@ -113,18 +176,22 @@ class UserProfile {
   final ProfileType? type;
   final Set<HealthCondition> conditions;
 
-  bool get isComplete =>
-      type != null && (type != ProfileType.patient || conditions.isNotEmpty);
+  /// Free-text allergens the shopper typed in (e.g. "shrimp", "لوز").
+  final List<String> customAllergies;
+
+  bool get isComplete => type != null;
 
   UserProfile copyWith({
     String? name,
     ProfileType? type,
     Set<HealthCondition>? conditions,
+    List<String>? customAllergies,
   }) {
     return UserProfile(
       name: name ?? this.name,
       type: type ?? this.type,
       conditions: conditions ?? this.conditions,
+      customAllergies: customAllergies ?? this.customAllergies,
     );
   }
 }

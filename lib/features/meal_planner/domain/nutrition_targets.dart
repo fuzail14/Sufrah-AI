@@ -21,19 +21,33 @@ class NutritionTargets {
   static const double _carbsShare = 0.45;
   static const double _fatsShare = 0.25;
 
-  factory NutritionTargets.forProfile(UserProfile profile) {
-    final calories = switch (profile.type) {
-      ProfileType.gym => 2400,
-      ProfileType.patient => 1900,
-      // A sensible default before onboarding has run.
-      ProfileType.normal || null => 2100,
-    };
+  static const int minCalories = 1200;
+  static const int maxCalories = 3500;
+  static const int calorieStep = 50;
 
+  static int defaultCaloriesFor(ProfileType? type) => switch (type) {
+        ProfileType.gym => 2400,
+        ProfileType.patient => 1900,
+        // A sensible default before onboarding has run.
+        ProfileType.normal || null => 2100,
+      };
+
+  factory NutritionTargets.fromCalories(int calories) {
+    final clamped = calories.clamp(minCalories, maxCalories);
     return NutritionTargets(
-      calories: calories,
-      proteinG: calories * _proteinShare / 4,
-      carbsG: calories * _carbsShare / 4,
-      fatsG: calories * _fatsShare / 9,
+      calories: clamped,
+      proteinG: clamped * _proteinShare / 4,
+      carbsG: clamped * _carbsShare / 4,
+      fatsG: clamped * _fatsShare / 9,
+    );
+  }
+
+  factory NutritionTargets.forProfile(
+    UserProfile profile, {
+    int? calorieOverride,
+  }) {
+    return NutritionTargets.fromCalories(
+      calorieOverride ?? defaultCaloriesFor(profile.type),
     );
   }
 }

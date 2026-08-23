@@ -5,6 +5,7 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/ltr_text.dart';
 import 'macro_ring.dart';
 
 /// The "Nutrition Facts" card: energy ring on one side, a colour-keyed macro
@@ -26,9 +27,10 @@ class NutritionPanel extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: palette.surface,
+        color: palette.isDark ? palette.surfaceContainer : palette.surface,
         borderRadius: AppRadius.card,
-        boxShadow: AppShadows.ambient,
+        border: Border.fromBorderSide(palette.hairline),
+        boxShadow: AppShadows.cardOf(palette),
       ),
       child: Row(
         children: [
@@ -93,7 +95,7 @@ class _MacroLegendRow extends StatelessWidget {
                 AppTypography.bodyMd.copyWith(color: palette.inkSecondary),
           ),
         ),
-        Text(
+        LtrText(
           '${grams.round()}g',
           style: AppTypography.labelBold.copyWith(color: palette.ink),
         ),

@@ -1,6 +1,7 @@
 import '../../../core/domain/entities/diet_tag.dart';
 import '../../../core/domain/entities/meal_slot.dart';
 import '../../../core/domain/entities/recipe.dart';
+import '../../onboarding_profile/domain/health_profile.dart';
 
 /// The quick filters offered above the Discover grid.
 ///
@@ -15,6 +16,8 @@ enum DiscoverFilter {
   lowGi,
   glutenFree,
   traditional,
+  keto,
+  sugarFree,
   under30;
 
   String label(bool isAr) => switch (this) {
@@ -26,6 +29,8 @@ enum DiscoverFilter {
         DiscoverFilter.lowGi => DietTag.lowGi.label(isAr),
         DiscoverFilter.glutenFree => DietTag.glutenFree.label(isAr),
         DiscoverFilter.traditional => DietTag.traditional.label(isAr),
+        DiscoverFilter.keto => DietTag.keto.label(isAr),
+        DiscoverFilter.sugarFree => DietTag.sugarFree.label(isAr),
         DiscoverFilter.under30 => isAr ? 'أقل من ٣٠ دقيقة' : 'Under 30 min',
       };
 
@@ -40,6 +45,9 @@ enum DiscoverFilter {
         DiscoverFilter.glutenFree => recipe.tags.contains(DietTag.glutenFree),
         DiscoverFilter.traditional =>
           recipe.tags.contains(DietTag.traditional),
+        DiscoverFilter.keto => recipe.respects(HealthCondition.keto) ||
+            recipe.tags.contains(DietTag.keto),
+        DiscoverFilter.sugarFree => recipe.respects(HealthCondition.sugarFree),
         DiscoverFilter.under30 => recipe.totalMinutes < 30,
       };
 }

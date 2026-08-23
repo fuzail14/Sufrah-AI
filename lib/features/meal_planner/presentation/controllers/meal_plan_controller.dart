@@ -7,6 +7,7 @@ import '../../../../core/domain/entities/recipe.dart';
 import '../../../../core/domain/repositories/recipe_repository.dart';
 import '../../../../core/providers/repository_providers.dart';
 import '../../../onboarding_profile/domain/health_profile.dart';
+import '../../../onboarding_profile/presentation/controllers/calorie_target_controller.dart';
 import '../../../onboarding_profile/presentation/controllers/profile_controller.dart';
 import '../../domain/day_plan.dart';
 import '../../domain/nutrition_targets.dart';
@@ -111,7 +112,10 @@ final mealPlanControllerProvider =
 
 /// Daily goals for the active archetype, shown as the ring and macro bars.
 final nutritionTargetsProvider = Provider<NutritionTargets>(
-  (ref) => NutritionTargets.forProfile(ref.watch(profileControllerProvider)),
+  (ref) => NutritionTargets.forProfile(
+    ref.watch(profileControllerProvider),
+    calorieOverride: ref.watch(calorieTargetControllerProvider),
+  ),
 );
 
 /// Flat list of every recipe assigned across the week — the input to the

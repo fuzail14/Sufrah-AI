@@ -10,6 +10,9 @@ import '../../features/onboarding_profile/presentation/screens/account_screen.da
 import '../../features/onboarding_profile/presentation/screens/health_conditions_screen.dart';
 import '../../features/onboarding_profile/presentation/screens/onboarding_profile_screen.dart';
 import '../../features/recipe_details/presentation/screens/recipe_details_screen.dart';
+import '../../features/rewards/presentation/screens/weekly_rewards_screen.dart';
+import '../../features/subscription/presentation/screens/subscription_screen.dart';
+import '../../features/cook_from_clip/presentation/screens/cook_from_clip_screen.dart';
 import 'app_routes.dart';
 import 'app_shell.dart';
 
@@ -58,6 +61,24 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => RecipeDetailsScreen(
           recipeId: state.pathParameters['id']!,
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.rewards,
+        name: AppRoutes.nRewards,
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const WeeklyRewardsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.subscription,
+        name: AppRoutes.nSubscription,
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const SubscriptionScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.cookFromClip,
+        name: AppRoutes.nCookFromClip,
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const CookFromClipScreen(),
       ),
       // Persistent bottom-nav shell with an IndexedStack per branch.
       StatefulShellRoute.indexedStack(

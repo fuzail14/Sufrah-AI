@@ -10,17 +10,31 @@ class ProfileController extends Notifier<UserProfile> {
   UserProfile build() => const UserProfile();
 
   void selectType(ProfileType type) {
-    // Clear conditions when leaving the patient archetype.
-    state = state.copyWith(
-      type: type,
-      conditions: type == ProfileType.patient ? state.conditions : {},
-    );
+    state = state.copyWith(type: type);
   }
 
   void toggleCondition(HealthCondition condition) {
     final next = Set<HealthCondition>.from(state.conditions);
     if (!next.add(condition)) next.remove(condition);
     state = state.copyWith(conditions: next);
+  }
+
+  void addCustomAllergy(String raw) {
+    final value = raw.trim();
+    if (value.isEmpty) return;
+    final exists = state.customAllergies
+        .any((a) => a.toLowerCase() == value.toLowerCase());
+    if (exists) return;
+    state = state.copyWith(
+      customAllergies: [...state.customAllergies, value],
+    );
+  }
+
+  void removeCustomAllergy(String value) {
+    state = state.copyWith(
+      customAllergies:
+          state.customAllergies.where((a) => a != value).toList(),
+    );
   }
 
   void reset() => state = const UserProfile();

@@ -1,10 +1,12 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/localization/app_strings.dart';
+import '../../../../core/services/app_url_launcher.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../domain/delivery_partner.dart';
@@ -46,7 +48,7 @@ Future<void> showExportSuccessModal(
   );
 }
 
-class ExportSuccessModal extends StatelessWidget {
+class ExportSuccessModal extends ConsumerStatefulWidget {
   const ExportSuccessModal({
     super.key,
     required this.s,
@@ -61,14 +63,41 @@ class ExportSuccessModal extends StatelessWidget {
   final VoidCallback onDone;
 
   @override
+  ConsumerState<ExportSuccessModal> createState() => _ExportSuccessModalState();
+}
+
+class _ExportSuccessModalState extends ConsumerState<ExportSuccessModal> {
+  bool _opening = false;
+
+  Future<void> _openPartner() async {
+    if (_opening) return;
+    setState(() => _opening = true);
+    final opened = await ref.read(urlLauncherProvider).open(
+          widget.partner.storeUrl(isAr: widget.s.isAr),
+        );
+    if (!mounted) return;
+    if (opened) {
+      widget.onDone();
+      return;
+    }
+    setState(() => _opening = false);
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(content: Text(widget.s.couldNotOpenPartner)),
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    final s = widget.s;
+    final partner = widget.partner;
+    final itemCount = widget.itemCount;
     final name = partner.label(s.isAr);
 
     return BackdropFilter(
       filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
       child: Material(
-        color: palette.ink.withOpacity(0.55),
+        color: palette.isDark ? palette.scrim : palette.ink.withOpacity(0.55),
         child: SafeArea(
           child: Center(
             child: ConstrainedBox(
@@ -83,9 +112,12 @@ class ExportSuccessModal extends StatelessWidget {
                     color: palette.surface,
                     borderRadius:
                         BorderRadius.circular(AppRadius.sheetRadius),
+                    border: Border.fromBorderSide(palette.hairline),
                     boxShadow: [
                       BoxShadow(
-                        color: palette.shadow.withOpacity(0.12),
+                        color: palette.shadow.withOpacity(
+                          palette.isDark ? 0.4 : 0.12,
+                        ),
                         blurRadius: 48,
                         offset: const Offset(0, 24),
                       ),
@@ -166,7 +198,7 @@ class ExportSuccessModal extends StatelessWidget {
                         width: double.infinity,
                         height: 56,
                         child: FilledButton(
-                          onPressed: onDone,
+                          onPressed: _opening ? null : _openPartner,
                           style: FilledButton.styleFrom(
                             backgroundColor: palette.saffronContainer,
                             foregroundColor: palette.onSaffronContainer,
@@ -206,7 +238,7 @@ class ExportSuccessModal extends StatelessWidget {
                         width: double.infinity,
                         height: 56,
                         child: TextButton(
-                          onPressed: onDone,
+                          onPressed: _opening ? null : widget.onDone,
                           style: TextButton.styleFrom(
                             foregroundColor: palette.primary,
                             shape: const StadiumBorder(),

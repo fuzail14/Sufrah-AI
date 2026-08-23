@@ -97,7 +97,7 @@ class OnboardingProfileScreen extends ConsumerWidget {
               child: ElevatedButton(
                 onPressed: profile.type == null
                     ? null
-                    : () => _advance(ref, context, profile.type!),
+                    : () => context.go(AppRoutes.conditions),
                 child: Text(s.continueCta),
               ),
             ),
@@ -107,15 +107,6 @@ class OnboardingProfileScreen extends ConsumerWidget {
     );
   }
 
-  void _advance(WidgetRef ref, BuildContext context, ProfileType type) {
-    // Only the medical archetype needs the second step.
-    if (type == ProfileType.patient) {
-      context.go(AppRoutes.conditions);
-    } else {
-      ref.read(onboardingCompletedProvider.notifier).finish();
-      context.go(AppRoutes.planner);
-    }
-  }
 }
 
 class _LanguagePill extends StatelessWidget {

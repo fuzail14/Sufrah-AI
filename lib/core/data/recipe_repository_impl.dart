@@ -25,11 +25,10 @@ class MockRecipeRepository implements RecipeRepository {
     bool matchesProfile(Recipe r) => r.suitableFor.contains(type);
 
     bool matchesConditions(Recipe r) {
-      if (type != ProfileType.patient || profile.conditions.isEmpty) {
-        return true;
-      }
-      // Every selected condition must be satisfied by the recipe.
-      return profile.conditions.every(r.conditionSafe.contains);
+      final condsOk = profile.conditions.every(r.respects);
+      final customOk = profile.customAllergies
+          .every((a) => !r.containsCustomAllergen(a));
+      return condsOk && customOk;
     }
 
     final filtered = MockRecipes.data
@@ -38,9 +37,12 @@ class MockRecipeRepository implements RecipeRepository {
         .where(matchesConditions)
         .toList();
 
-    // Graceful fallback so the UI is never empty for a strict combination.
+    // If the archetype is too strict, relax type but keep diets/allergies.
     if (filtered.isEmpty) {
-      return MockRecipes.data.where(matchesSlot).toList();
+      return MockRecipes.data
+          .where(matchesSlot)
+          .where(matchesConditions)
+          .toList();
     }
     return filtered;
   }

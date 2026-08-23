@@ -17,7 +17,9 @@ class AppImages {
 
   // People
   static const String avatarUser = '$_people/avatar_user.jpg';
+  static const String avatarUserAlt = '$_people/avatar_user_alt.jpg';
   static const String avatarProfile = '$_people/avatar_profile.jpg';
+  static const String avatarProfileAlt = '$_people/avatar_profile_alt.jpg';
 
   // Brand / partners
   static const String noonLogo = '$_brand/noon_logo.jpg';

@@ -11,10 +11,12 @@ import '../../../../core/router/app_shell.dart';
 import '../../../../core/theme/app_images.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/first_load_gate.dart';
 import '../../../onboarding_profile/presentation/controllers/profile_controller.dart';
 import '../controllers/meal_plan_controller.dart';
 import '../widgets/daily_targets_card.dart';
 import '../widgets/meal_suggestion_card.dart';
+import '../widgets/planner_skeleton.dart';
 import '../widgets/weekly_calendar_strip.dart';
 
 class MealPlannerScreen extends ConsumerWidget {
@@ -37,7 +39,9 @@ class MealPlannerScreen extends ConsumerWidget {
     final acceptOffset = navHeight + AppSpacing.md;
     final bottomGap = acceptOffset + 72;
 
-    return Scaffold(
+    return FirstLoadGate(
+      skeleton: const PlannerSkeleton(),
+      child: Scaffold(
       body: SafeArea(
         bottom: false,
         child: Stack(
@@ -109,6 +113,7 @@ class MealPlannerScreen extends ConsumerWidget {
           ],
         ),
       ),
+      ),
     );
   }
 }
@@ -138,7 +143,10 @@ class _GreetingHeader extends StatelessWidget {
               const SizedBox(height: AppSpacing.xxs),
               Text(
                 title,
-                style: AppTypography.displayLg.copyWith(color: palette.ink),
+                style: AppTypography.forLocale(
+                  AppTypography.displayLg,
+                  isAr: Directionality.of(context) == TextDirection.rtl,
+                ).copyWith(color: palette.ink),
               ),
             ],
           ),
@@ -152,7 +160,7 @@ class _GreetingHeader extends StatelessWidget {
             shape: BoxShape.circle,
             color: palette.surfaceContainer,
             border: Border.all(color: palette.surfaceHigh),
-            boxShadow: AppShadows.ambient,
+            boxShadow: AppShadows.cardOf(palette),
           ),
           child: Image.asset(
             AppImages.avatarUser,
@@ -190,7 +198,7 @@ class _AcceptPlanButton extends StatelessWidget {
       decoration: BoxDecoration(
         color: background,
         borderRadius: BorderRadius.circular(AppRadius.pill),
-        boxShadow: AppShadows.floatingAction,
+        boxShadow: AppShadows.actionOf(palette),
       ),
       clipBehavior: Clip.antiAlias,
       child: Material(

@@ -14,7 +14,15 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/theme_mode_controller.dart';
 import '../../../meal_planner/presentation/controllers/meal_plan_controller.dart';
 import '../../domain/health_profile.dart';
+import '../controllers/connected_stores_controller.dart';
+import '../controllers/in_app_notices.dart';
+import '../controllers/notification_prefs_controller.dart';
 import '../controllers/profile_controller.dart';
+import '../widgets/calorie_target_sheet.dart';
+import '../widgets/connected_stores_sheet.dart';
+import '../../../rewards/presentation/widgets/weekly_podium_card.dart';
+import '../widgets/help_sheet.dart';
+import '../widgets/notifications_sheet.dart';
 
 /// Account home: hero card for the active archetype, a three-stat strip, and
 /// the settings list. Language and appearance write back into Riverpod so the
@@ -32,6 +40,9 @@ class AccountScreen extends ConsumerWidget {
     final targets = ref.watch(nutritionTargetsProvider);
     final themeMode = ref.watch(themeModeControllerProvider);
     final isDark = themeMode == ThemeMode.dark;
+    final reminderPrefs = ref.watch(notificationPrefsControllerProvider);
+    final connectedStores = ref.watch(connectedStoresControllerProvider);
+    final notices = ref.watch(inAppNoticesProvider);
 
     final acceptedDays = week.days.where((d) => d.accepted).length;
     final mealsCooked = week.days
@@ -64,12 +75,35 @@ class AccountScreen extends ConsumerWidget {
                   ),
                 ),
                 IconButton(
-                  onPressed: () => _soon(context, s),
-                  icon: Icon(
-                    Symbols.notifications,
-                    size: 28,
-                    weight: 300,
-                    color: palette.primary,
+                  tooltip: s.notifications,
+                  onPressed: () => showNotificationInboxSheet(context),
+                  icon: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      Icon(
+                        Symbols.notifications,
+                        size: 28,
+                        weight: 300,
+                        color: palette.primary,
+                      ),
+                      if (notices.isNotEmpty)
+                        PositionedDirectional(
+                          top: 1,
+                          end: 1,
+                          child: Container(
+                            width: 8,
+                            height: 8,
+                            decoration: BoxDecoration(
+                              color: palette.primaryContainer,
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: palette.background,
+                                width: 1.5,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
                 ),
               ],
@@ -110,6 +144,8 @@ class AccountScreen extends ConsumerWidget {
                   ],
                 ),
                 const SizedBox(height: AppSpacing.stackLg),
+                const WeeklyPodiumCard(),
+                const SizedBox(height: AppSpacing.stackLg),
                 _SettingsCard(
                   children: [
                     _SettingsRow(
@@ -134,7 +170,7 @@ class AccountScreen extends ConsumerWidget {
                       icon: Symbols.ads_click,
                       title: s.dailyCalorieTarget,
                       trailing: '${targets.calories} ${s.kcal}',
-                      onTap: () => _soon(context, s),
+                      onTap: () => showCalorieTargetSheet(context),
                     ),
                     _SettingsRow(
                       icon: isDark ? Symbols.dark_mode : Symbols.light_mode,
@@ -146,18 +182,33 @@ class AccountScreen extends ConsumerWidget {
                     _SettingsRow(
                       icon: Symbols.notifications_active,
                       title: s.notifications,
-                      onTap: () => _soon(context, s),
+                      trailing: reminderPrefs.anyOn
+                          ? s.remindersOn
+                          : s.remindersOff,
+                      onTap: () => showNotificationPrefsSheet(context),
                     ),
                     _SettingsRow(
                       icon: Symbols.storefront,
                       title: s.connectedStores,
-                      onTap: () => _soon(context, s),
+                      trailing: s.storeCount(connectedStores.length),
+                      onTap: () => showConnectedStoresSheet(context),
+                    ),
+                    _SettingsRow(
+                      icon: Symbols.trophy,
+                      title: s.weeklyTop3,
+                      trailing: s.thisWeek,
+                      onTap: () => context.push(AppRoutes.rewards),
+                    ),
+                    _SettingsRow(
+                      icon: Symbols.workspace_premium,
+                      title: s.sufrahPlus,
+                      onTap: () => context.push(AppRoutes.subscription),
                     ),
                     _SettingsRow(
                       icon: Symbols.help,
                       title: s.helpSupport,
                       showDivider: false,
-                      onTap: () => _soon(context, s),
+                      onTap: () => showHelpSheet(context),
                     ),
                   ],
                 ),
@@ -173,12 +224,6 @@ class AccountScreen extends ConsumerWidget {
     final digits = value.toString();
     if (digits.length <= 3) return digits;
     return '${digits.substring(0, digits.length - 3)},${digits.substring(digits.length - 3)}';
-  }
-
-  static void _soon(BuildContext context, AppStrings s) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(s.comingSoon)));
   }
 }
 
@@ -228,7 +273,7 @@ class _HeroCard extends StatelessWidget {
           end: AlignmentDirectional.bottomEnd,
           colors: [palette.primary, palette.primaryContainer],
         ),
-        boxShadow: AppShadows.ambient,
+        boxShadow: AppShadows.actionOf(palette),
       ),
       clipBehavior: Clip.antiAlias,
       child: Stack(
@@ -287,7 +332,8 @@ class _HeroCard extends StatelessWidget {
               ),
             ],
           ),
-          if (profile.conditions.isNotEmpty) ...[
+          if (profile.conditions.isNotEmpty ||
+              profile.customAllergies.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.md),
             Wrap(
               spacing: AppSpacing.xs,
@@ -311,6 +357,31 @@ class _HeroCard extends StatelessWidget {
                         const SizedBox(width: 6),
                         Text(
                           c.label(s.isAr),
+                          style: AppTypography.labelBold
+                              .copyWith(color: Colors.white),
+                        ),
+                      ],
+                    ),
+                  ),
+                for (final allergy in profile.customAllergies)
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.md,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.15),
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                      border: Border.all(color: Colors.white.withOpacity(0.1)),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Symbols.allergy,
+                            size: 14, weight: 400, color: Colors.white),
+                        const SizedBox(width: 6),
+                        Text(
+                          allergy,
                           style: AppTypography.labelBold
                               .copyWith(color: Colors.white),
                         ),
@@ -344,8 +415,8 @@ class _StatTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: palette.surface,
           borderRadius: BorderRadius.circular(AppRadius.lg),
-          border: Border.all(color: palette.surfaceHighest.withOpacity(0.5)),
-          boxShadow: AppShadows.ambient,
+          border: Border.fromBorderSide(palette.hairline),
+          boxShadow: AppShadows.cardOf(palette),
         ),
         child: Column(
           children: [
@@ -382,8 +453,8 @@ class _SettingsCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: palette.surface,
         borderRadius: AppRadius.card,
-        border: Border.all(color: palette.surfaceHighest.withOpacity(0.3)),
-        boxShadow: AppShadows.ambient,
+        border: Border.fromBorderSide(palette.hairline),
+        boxShadow: AppShadows.cardOf(palette),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(children: children),

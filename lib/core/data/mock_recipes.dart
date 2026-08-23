@@ -136,6 +136,7 @@ class MockRecipes {
         Ingredient(id: 'tomato-k', nameEn: 'Tomato', nameAr: 'طماطم', quantity: 3, unitEn: 'pcs', unitAr: 'حبة', aisle: GroceryAisle.produce, noteEn: 'Roma or cherry', noteAr: 'روما أو كرزية'),
         Ingredient(id: 'kabsa-spice', nameEn: 'Kabsa spice mix', nameAr: 'بهارات كبسة', quantity: 2, unitEn: 'tbsp', unitAr: 'م.ك', aisle: GroceryAisle.spices),
         Ingredient(id: 'garlic', nameEn: 'Garlic', nameAr: 'ثوم', quantity: 4, unitEn: 'cloves', unitAr: 'فص', aisle: GroceryAisle.produce, commonlyStocked: true),
+        Ingredient(id: 'almonds-k', nameEn: 'Roasted almonds', nameAr: 'لوز محمص', quantity: 30, unitEn: 'g', unitAr: 'جم', aisle: GroceryAisle.pantry),
       ],
       steps: [
         CookingStep(order: 1, instructionEn: 'Sauté onion and garlic until golden.', instructionAr: 'حمّر البصل والثوم حتى يذهب لونه.', timerMinutes: 6),
@@ -159,7 +160,7 @@ class MockRecipes {
       cookMinutes: 15,
       servings: 2,
       macros: MacroSet(calories: 480, proteinG: 52, carbsG: 22, fatsG: 18),
-      tags: [DietTag.highProtein, DietTag.lowCarb, DietTag.glutenFree],
+      tags: [DietTag.highProtein, DietTag.lowCarb, DietTag.glutenFree, DietTag.keto],
       slots: {MealSlot.lunch, MealSlot.dinner},
       suitableFor: {ProfileType.gym},
       conditionSafe: {HealthCondition.celiac, HealthCondition.diabetes},
@@ -315,7 +316,7 @@ class MockRecipes {
       cookMinutes: 15,
       servings: 3,
       macros: MacroSet(calories: 360, proteinG: 42, carbsG: 18, fatsG: 12),
-      tags: [DietTag.highProtein, DietTag.lowSodium, DietTag.lowCarb, DietTag.glutenFree],
+      tags: [DietTag.highProtein, DietTag.lowSodium, DietTag.lowCarb, DietTag.glutenFree, DietTag.keto],
       slots: {MealSlot.dinner, MealSlot.lunch},
       suitableFor: {ProfileType.gym, ProfileType.patient, ProfileType.normal},
       conditionSafe: {HealthCondition.hypertension, HealthCondition.diabetes, HealthCondition.celiac, HealthCondition.highCholesterol},
@@ -325,6 +326,7 @@ class MockRecipes {
         Ingredient(id: 'zucchini', nameEn: 'Zucchini', nameAr: 'كوسا', quantity: 1, unitEn: 'pc', unitAr: 'حبة', aisle: GroceryAisle.produce),
         Ingredient(id: 'onion-sk', nameEn: 'Onion', nameAr: 'بصل', quantity: 1, unitEn: 'pc', unitAr: 'حبة', aisle: GroceryAisle.produce),
         Ingredient(id: 'oregano', nameEn: 'Dried oregano', nameAr: 'زعتر بري', quantity: 1, unitEn: 'tsp', unitAr: 'م.ص', aisle: GroceryAisle.spices, commonlyStocked: true),
+        Ingredient(id: 'tahini-sk', nameEn: 'Tahini', nameAr: 'طحينة', quantity: 2, unitEn: 'tbsp', unitAr: 'م.ك', aisle: GroceryAisle.pantry, allergens: {Allergen.sesame}),
       ],
       steps: [
         CookingStep(order: 1, instructionEn: 'Cube chicken and vegetables evenly.', instructionAr: 'قطّع الدجاج والخضار مكعبات متساوية.'),

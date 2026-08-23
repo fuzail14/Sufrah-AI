@@ -35,8 +35,7 @@ class Recipe {
   final String descriptionEn;
   final String descriptionAr;
 
-  /// A representative emoji + accent color stands in for a hero photo so the
-  /// UI looks polished without shipping image assets.
+  /// Fallback glyph RecipePhoto uses when a dish has no photograph.
   final String emoji;
   final int accentHex;
 
@@ -58,8 +57,37 @@ class Recipe {
 
   int get totalMinutes => prepMinutes + cookMinutes;
 
+  /// Stable editorial score so the detail chrome has a rating without a
+  /// reviews backend. Stays in the 4.6–4.9 band the dark Stitch spec uses.
+  double get rating {
+    final hash = id.codeUnits.fold<int>(0, (a, b) => a + b);
+    return 4.6 + (hash % 4) * 0.1;
+  }
+
   String name(bool isAr) => isAr ? nameAr : nameEn;
   String description(bool isAr) => isAr ? descriptionAr : descriptionEn;
 
   bool servesSlot(MealSlot slot) => slots.contains(slot);
+
+  /// Whether this dish is safe for one selected diet, condition or allergy.
+  bool respects(HealthCondition condition) {
+    switch (condition) {
+      case HealthCondition.keto:
+        return macros.carbsG <= 25;
+      case HealthCondition.sugarFree:
+        return !ingredients.any((i) => i.isSugary);
+      case HealthCondition.peanutFree:
+        return !ingredients.any((i) => i.hasPeanut);
+      case HealthCondition.tahiniFree:
+        return !ingredients.any((i) => i.hasSesame);
+      case HealthCondition.diabetes:
+      case HealthCondition.hypertension:
+      case HealthCondition.celiac:
+      case HealthCondition.highCholesterol:
+        return conditionSafe.contains(condition);
+    }
+  }
+
+  bool containsCustomAllergen(String query) =>
+      ingredients.any((i) => i.matchesCustom(query));
 }

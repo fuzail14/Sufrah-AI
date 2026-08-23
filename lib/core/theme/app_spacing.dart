@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import 'app_palette.dart';
+
 /// 8pt spacing scale with a 20px mobile outer margin, per the design system.
 /// The margin is deliberately wider than the usual 16px to give the editorial
 /// layout more room to breathe.
@@ -98,4 +100,39 @@ class AppShadows {
 
   static const List<BoxShadow> card = ambient;
   static const List<BoxShadow> floating = ambient;
+
+  /// Cards: drop shadow in light, tonal layering (no shadow) in dark.
+  static List<BoxShadow> cardOf(AppPalette p) =>
+      p.isDark ? const <BoxShadow>[] : ambient;
+
+  /// Sheets and the nav bar still need a lift in dark — a soft upward wash.
+  static List<BoxShadow> sheetOf(AppPalette p) => p.isDark
+      ? const [
+          BoxShadow(
+            color: Color(0x66000000),
+            blurRadius: 24,
+            offset: Offset(0, -4),
+          ),
+        ]
+      : sheet;
+
+  static List<BoxShadow> navOf(AppPalette p) => p.isDark
+      ? const [
+          BoxShadow(
+            color: Color(0x80000000),
+            blurRadius: 24,
+            offset: Offset(0, -6),
+          ),
+        ]
+      : navBar;
+
+  /// Brand-green emission for the primary action. Stronger in dark so the
+  /// button reads as a light source rather than a floating disc.
+  static List<BoxShadow> actionOf(AppPalette p) => [
+        BoxShadow(
+          color: p.primaryContainer.withOpacity(p.isDark ? 0.32 : 0.30),
+          blurRadius: p.isDark ? 16 : 24,
+          offset: Offset(0, p.isDark ? 0 : 8),
+        ),
+      ];
 }

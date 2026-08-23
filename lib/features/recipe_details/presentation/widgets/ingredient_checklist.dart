@@ -7,6 +7,7 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/ltr_text.dart';
 import '../controllers/checklist_controller.dart';
 
 /// Interactive ingredient list. Checking an item marks it as "have it at
@@ -18,20 +19,40 @@ class IngredientChecklist extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final palette = context.palette;
     final s = ref.watch(stringsProvider);
     final stocked = ref.watch(checklistProvider(recipe.id));
     final controller = ref.read(checklistProvider(recipe.id).notifier);
 
-    return Column(
+    final list = Column(
       children: [
-        for (final ing in recipe.ingredients)
+        for (var i = 0; i < recipe.ingredients.length; i++) ...[
+          if (palette.isDark && i > 0)
+            Divider(
+              height: 1,
+              thickness: 1,
+              color: palette.outlineVariant.withOpacity(0.2),
+            ),
           _IngredientRow(
-            name: ing.name(s.isAr),
-            quantity: ing.quantityLabel(s.isAr),
-            checked: stocked.contains(ing.id),
-            onTap: () => controller.toggle(ing.id),
+            name: recipe.ingredients[i].name(s.isAr),
+            quantity: recipe.ingredients[i].quantityLabel(s.isAr),
+            checked: stocked.contains(recipe.ingredients[i].id),
+            onTap: () => controller.toggle(recipe.ingredients[i].id),
           ),
+        ],
       ],
+    );
+
+    if (!palette.isDark) return list;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: palette.surfaceContainer,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        border: Border.fromBorderSide(palette.hairline),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: list,
     );
   }
 }
@@ -83,6 +104,8 @@ class _IngredientRow extends StatelessWidget {
               Expanded(
                 child: Text(
                   name,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   style: AppTypography.bodyMd.copyWith(
                     color: checked ? palette.outline : palette.ink,
                     decoration: checked
@@ -93,7 +116,7 @@ class _IngredientRow extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.xs),
-              Text(
+              LtrText(
                 quantity,
                 style: AppTypography.labelSm.copyWith(
                   color: checked ? palette.outlineVariant : palette.outline,

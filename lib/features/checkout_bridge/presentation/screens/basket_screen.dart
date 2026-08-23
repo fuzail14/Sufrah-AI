@@ -8,12 +8,15 @@ import '../../../../core/localization/app_strings.dart';
 import '../../../../core/theme/app_images.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/first_load_gate.dart';
 import '../../../meal_planner/presentation/controllers/meal_plan_controller.dart';
+import '../../../onboarding_profile/presentation/controllers/connected_stores_controller.dart';
 import '../../domain/basket_line.dart';
 import '../../domain/delivery_partner.dart';
 import '../controllers/basket_controller.dart';
 import '../controllers/export_controller.dart';
 import '../widgets/aisle_section.dart';
+import '../widgets/basket_skeleton.dart';
 import '../widgets/export_success_modal.dart';
 import '../widgets/partner_button.dart';
 
@@ -64,7 +67,9 @@ class _BasketScreenState extends ConsumerState<BasketScreen> {
 
     _maybeShowSuccess(s: s, itemCount: lines.length);
 
-    return Scaffold(
+    return FirstLoadGate(
+      skeleton: const BasketSkeleton(),
+      child: Scaffold(
       backgroundColor: palette.background,
       appBar: AppBar(
         centerTitle: true,
@@ -91,6 +96,7 @@ class _BasketScreenState extends ConsumerState<BasketScreen> {
           ? _EmptyBasket(s: s, onAddWeek: _addWeek)
           : _BasketList(lines: lines, aisles: aisles, s: s),
       bottomSheet: lines.isEmpty ? null : _ExportSheet(s: s),
+      ),
     );
   }
 
@@ -144,25 +150,31 @@ class _EmptyBasket extends StatelessWidget {
           const SizedBox(height: AppSpacing.stackLg),
           SizedBox(
             width: double.infinity,
-            child: ElevatedButton(
-              onPressed: onAddWeek,
-              style: ElevatedButton.styleFrom(
-                shape: const StadiumBorder(),
-                padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(AppRadius.pill),
+                boxShadow: AppShadows.actionOf(palette),
               ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Symbols.add_circle, size: 20, weight: 300),
-                  const SizedBox(width: AppSpacing.xs),
-                  Flexible(
-                    child: Text(
-                      s.addWeeksIngredients,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+              child: ElevatedButton(
+                onPressed: onAddWeek,
+                style: ElevatedButton.styleFrom(
+                  shape: const StadiumBorder(),
+                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Symbols.add_circle, size: 20, weight: 300),
+                    const SizedBox(width: AppSpacing.xs),
+                    Flexible(
+                      child: Text(
+                        s.addWeeksIngredients,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -200,11 +212,16 @@ class _BasketList extends ConsumerWidget {
         Column(
           children: [
             Text(
-              s.basketSummary(lines.length).toUpperCase(),
+              s.isAr
+                  ? s.basketSummary(lines.length)
+                  : s.basketSummary(lines.length).toUpperCase(),
               textAlign: TextAlign.center,
-              style: AppTypography.labelSm.copyWith(
+              style: AppTypography.forLocale(
+                AppTypography.labelSm,
+                isAr: s.isAr,
+              ).copyWith(
                 color: palette.inkSecondary,
-                letterSpacing: 0.8,
+                letterSpacing: s.isAr ? 0 : 0.8,
               ),
             ),
             const SizedBox(height: AppSpacing.sm),
@@ -246,6 +263,10 @@ class _ExportSheet extends ConsumerWidget {
     final export = ref.watch(exportControllerProvider);
     final controller = ref.read(exportControllerProvider.notifier);
     final lineCount = ref.watch(basketLinesProvider).length;
+    final connected = ref.watch(connectedStoresControllerProvider);
+    final partners = DeliveryPartner.values
+        .where(connected.contains)
+        .toList(growable: false);
 
     return Container(
       padding: const EdgeInsets.fromLTRB(
@@ -257,7 +278,7 @@ class _ExportSheet extends ConsumerWidget {
       decoration: BoxDecoration(
         color: palette.surface,
         borderRadius: AppRadius.sheet,
-        boxShadow: AppShadows.sheet,
+        boxShadow: AppShadows.sheetOf(palette),
       ),
       child: SafeArea(
         top: false,
@@ -289,23 +310,41 @@ class _ExportSheet extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: AppSpacing.md),
-            for (final partner in DeliveryPartner.values)
+            if (partners.isEmpty)
               Padding(
-                padding: EdgeInsets.only(
-                  bottom: partner == DeliveryPartner.values.last
-                      ? 0
-                      : AppSpacing.xs,
+                padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+                child: Column(
+                  children: [
+                    Text(
+                      s.noStoreConnected,
+                      style: AppTypography.bodyLg.copyWith(color: palette.ink),
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      s.connectStoreHint,
+                      textAlign: TextAlign.center,
+                      style: AppTypography.bodyMd
+                          .copyWith(color: palette.inkSecondary),
+                    ),
+                  ],
                 ),
-                child: PartnerButton(
-                  partner: partner,
-                  isAr: s.isAr,
-                  processingLabel: s.processingIngredients,
-                  processing:
-                      export.isProcessing && export.partner == partner,
-                  disabled: export.isProcessing,
-                  onTap: () => controller.export(partner),
+              )
+            else
+              for (var i = 0; i < partners.length; i++)
+                Padding(
+                  padding: EdgeInsets.only(
+                    bottom: i == partners.length - 1 ? 0 : AppSpacing.xs,
+                  ),
+                  child: PartnerButton(
+                    partner: partners[i],
+                    isAr: s.isAr,
+                    processingLabel: s.processingIngredients,
+                    processing:
+                        export.isProcessing && export.partner == partners[i],
+                    disabled: export.isProcessing,
+                    onTap: () => controller.export(partners[i]),
+                  ),
                 ),
-              ),
           ],
         ),
       ),

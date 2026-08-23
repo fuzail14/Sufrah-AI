@@ -14,8 +14,8 @@ import '../controllers/profile_controller.dart';
 import '../widgets/condition_tile.dart';
 import '../widgets/onboarding_scaffold.dart';
 
-/// Step two of onboarding, shown only for the medical archetype: pick the
-/// conditions every generated meal must respect.
+/// Step two of onboarding for every archetype: medical conditions, diets
+/// (keto, sugar-free), KSA-common allergies, and a custom allergen field.
 class HealthConditionsScreen extends ConsumerWidget {
   const HealthConditionsScreen({super.key});
 
@@ -72,7 +72,9 @@ class HealthConditionsScreen extends ConsumerWidget {
                       AppTypography.bodyLg.copyWith(color: palette.inkSecondary),
                 ),
                 const SizedBox(height: AppSpacing.stackLg),
-                for (final c in HealthCondition.values) ...[
+                _GroupHeader(label: s.sectionMedical),
+                for (final c in HealthCondition.values
+                    .where((c) => c.group == ConditionGroup.medical)) ...[
                   ConditionTile(
                     condition: c,
                     isAr: isAr,
@@ -81,7 +83,49 @@ class HealthConditionsScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: AppSpacing.md),
                 ],
-                const SizedBox(height: AppSpacing.xs),
+                _GroupHeader(label: s.sectionDiets),
+                for (final c in HealthCondition.values
+                    .where((c) => c.group == ConditionGroup.diet)) ...[
+                  ConditionTile(
+                    condition: c,
+                    isAr: isAr,
+                    selected: profile.conditions.contains(c),
+                    onTap: () => controller.toggleCondition(c),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                ],
+                _GroupHeader(label: s.sectionAllergies),
+                for (final c in HealthCondition.values
+                    .where((c) => c.group == ConditionGroup.allergy)) ...[
+                  ConditionTile(
+                    condition: c,
+                    isAr: isAr,
+                    selected: profile.conditions.contains(c),
+                    onTap: () => controller.toggleCondition(c),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                ],
+                _GroupHeader(label: s.sectionCustomAllergy),
+                _CustomAllergyField(s: s),
+                if (profile.customAllergies.isNotEmpty) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  Wrap(
+                    spacing: AppSpacing.xs,
+                    runSpacing: AppSpacing.xs,
+                    children: [
+                      for (final allergy in profile.customAllergies)
+                        InputChip(
+                          label: Text(allergy),
+                          onDeleted: () =>
+                              controller.removeCustomAllergy(allergy),
+                          deleteIconColor: palette.outline,
+                          backgroundColor: palette.surfaceContainer,
+                          side: BorderSide.none,
+                        ),
+                    ],
+                  ),
+                ],
+                const SizedBox(height: AppSpacing.md),
                 Row(
                   children: [
                     Icon(Symbols.shield,
@@ -110,21 +154,107 @@ class HealthConditionsScreen extends ConsumerWidget {
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
                     child: ElevatedButton(
-                      onPressed: profile.conditions.isEmpty
-                          ? null
-                          : () {
-                              ref
-                                  .read(onboardingCompletedProvider.notifier)
-                                  .finish();
-                              context.go(AppRoutes.planner);
-                            },
-                      child: Text(s.buildMyWeek),
+                      onPressed: () {
+                        ref
+                            .read(onboardingCompletedProvider.notifier)
+                            .finish();
+                        context.go(AppRoutes.planner);
+                      },
+                      child: Text(
+                        profile.conditions.isEmpty &&
+                                profile.customAllergies.isEmpty
+                            ? s.skipForNow
+                            : s.buildMyWeek,
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _GroupHeader extends StatelessWidget {
+  const _GroupHeader({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+      child: Text(
+        label,
+        style: AppTypography.labelBold.copyWith(color: palette.primary),
+      ),
+    );
+  }
+}
+
+class _CustomAllergyField extends ConsumerStatefulWidget {
+  const _CustomAllergyField({required this.s});
+
+  final AppStrings s;
+
+  @override
+  ConsumerState<_CustomAllergyField> createState() =>
+      _CustomAllergyFieldState();
+}
+
+class _CustomAllergyFieldState extends ConsumerState<_CustomAllergyField> {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    ref
+        .read(profileControllerProvider.notifier)
+        .addCustomAllergy(_controller.text);
+    _controller.clear();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+
+    return TextField(
+      controller: _controller,
+      textInputAction: TextInputAction.done,
+      onSubmitted: (_) => _submit(),
+      decoration: InputDecoration(
+        hintText: widget.s.customAllergyHint,
+        hintStyle:
+            AppTypography.bodyMd.copyWith(color: palette.inkSecondary),
+        filled: true,
+        fillColor: palette.surface,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: AppSpacing.sm,
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderSide: BorderSide(color: palette.surfaceHigh),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderSide: BorderSide(color: palette.surfaceHigh),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderSide: BorderSide(color: palette.primary),
+        ),
+        suffixIcon: TextButton(
+          onPressed: _submit,
+          child: Text(widget.s.addAllergy),
         ),
       ),
     );

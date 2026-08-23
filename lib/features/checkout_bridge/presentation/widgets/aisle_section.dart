@@ -5,6 +5,7 @@ import '../../../../core/domain/entities/ingredient.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/ltr_text.dart';
 import '../../domain/basket_line.dart';
 
 /// One grocery aisle: a labelled header plus a single card holding every line
@@ -41,6 +42,8 @@ class AisleSection extends StatelessWidget {
               Expanded(
                 child: Text(
                   aisle.label(isAr),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: AppTypography.bodyLg.copyWith(color: palette.ink),
                 ),
               ),
@@ -63,9 +66,10 @@ class AisleSection extends StatelessWidget {
         const SizedBox(height: AppSpacing.xs),
         Container(
           decoration: BoxDecoration(
-            color: palette.surface,
+            color: palette.isDark ? palette.surfaceContainer : palette.surface,
             borderRadius: AppRadius.card,
-            boxShadow: AppShadows.ambient,
+            border: Border.fromBorderSide(palette.hairline),
+            boxShadow: AppShadows.cardOf(palette),
           ),
           clipBehavior: Clip.antiAlias,
           child: Column(
@@ -143,6 +147,8 @@ class BasketLineRow extends StatelessWidget {
                   children: [
                     Text(
                       line.ingredient.name(isAr),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                       style: AppTypography.bodyMd.copyWith(
                         color: ticked ? palette.outline : palette.ink,
                         decoration: ticked
@@ -180,7 +186,7 @@ class BasketLineRow extends StatelessWidget {
                 ),
                 const SizedBox(width: AppSpacing.sm),
               ],
-              Text(
+              LtrText(
                 line.quantityLabel(isAr),
                 style: AppTypography.bodyMd.copyWith(
                   color: ticked ? palette.outline : palette.ink,

@@ -7,6 +7,7 @@ import '../../../../core/domain/entities/recipe.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/ltr_text.dart';
 import '../../../../core/widgets/recipe_photo.dart';
 
 /// Grid tile for the Discover browse view: a tall 4:5 photograph carrying the
@@ -42,7 +43,8 @@ class DiscoverRecipeCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: palette.surface,
           borderRadius: BorderRadius.circular(AppRadius.image),
-          boxShadow: AppShadows.ambient,
+          border: Border.fromBorderSide(palette.hairline),
+          boxShadow: AppShadows.cardOf(palette),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -80,7 +82,10 @@ class DiscoverRecipeCard extends StatelessWidget {
                     recipe.name(isAr),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTypography.bodyLg.copyWith(
+                    style: AppTypography.forLocale(
+                      AppTypography.bodyLg,
+                      isAr: isAr,
+                    ).copyWith(
                       color: palette.ink,
                       height: 1.25,
                     ),
@@ -108,7 +113,9 @@ class DiscoverRecipeCard extends StatelessWidget {
                             '${recipe.macros.carbsG.round()}g ${isAr ? 'ك' : 'C'}',
                         dot: palette.saffron,
                         background: palette.saffron.withOpacity(0.15),
-                        foreground: palette.onSaffronContainer,
+                        foreground: palette.isDark
+                            ? palette.saffron
+                            : palette.onSaffronContainer,
                       ),
                     ],
                   ),
@@ -223,7 +230,7 @@ class _MacroChip extends StatelessWidget {
             decoration: BoxDecoration(shape: BoxShape.circle, color: dot),
           ),
           const SizedBox(width: 4),
-          Text(
+          LtrText(
             label,
             style: AppTypography.labelXs.copyWith(
               color: foreground,

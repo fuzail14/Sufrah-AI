@@ -143,7 +143,12 @@ class _SelectionBadge extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: palette.primary,
-          boxShadow: AppShadows.ambient,
+          boxShadow: [
+            BoxShadow(
+              color: palette.primary.withOpacity(0.4),
+              blurRadius: 10,
+            ),
+          ],
         ),
         child: Icon(Symbols.check, size: 16, fill: 1, color: palette.onPrimary),
       ),

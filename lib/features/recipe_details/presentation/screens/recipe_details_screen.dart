@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -71,7 +72,7 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
     final topInset = MediaQuery.viewPaddingOf(context).top;
 
     return Scaffold(
-      backgroundColor: palette.surface,
+      backgroundColor: palette.background,
       body: Stack(
         children: [
           CustomScrollView(
@@ -124,8 +125,11 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
                             colors: [
-                              Colors.black.withOpacity(0.28),
-                              Colors.black.withOpacity(0),
+                              (palette.isDark
+                                      ? palette.background
+                                      : Colors.black)
+                                  .withOpacity(palette.isDark ? 0.55 : 0.28),
+                              Colors.transparent,
                             ],
                           ),
                         ),
@@ -135,7 +139,17 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                   _FloatingActions(
                     saved: saved,
                     onSurface: t,
+                    shareLabel: s.share,
                     onBack: () => context.pop(),
+                    onShare: () async {
+                      await Clipboard.setData(
+                        ClipboardData(text: recipe.name(isAr)),
+                      );
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(s.linkCopied)),
+                      );
+                    },
                     onToggleSave: () =>
                         ref.read(favoritesProvider.notifier).toggle(recipeId),
                   ),
@@ -197,9 +211,32 @@ class _ContentSheet extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            recipe.name(isAr),
-            style: AppTypography.displayMd.copyWith(color: palette.ink),
+          Center(
+            child: Container(
+              width: 48,
+              height: 6,
+              decoration: BoxDecoration(
+                color: palette.surfaceHighest,
+                borderRadius: BorderRadius.circular(AppRadius.pill),
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.stackLg),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Text(
+                  recipe.name(isAr),
+                  style: AppTypography.forLocale(
+                    AppTypography.displayMd,
+                    isAr: isAr,
+                  ).copyWith(color: palette.ink),
+                ),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              _RatingChip(rating: recipe.rating),
+            ],
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
@@ -215,7 +252,7 @@ class _ContentSheet extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.stackLg),
-          _QuickFacts(recipe: recipe, s: s),
+          _BentoStats(recipe: recipe, s: s),
           const SizedBox(height: AppSpacing.stackLg),
           _SectionHeader(title: s.nutritionFacts, trailing: s.perServing),
           const SizedBox(height: AppSpacing.md),
@@ -269,70 +306,115 @@ class _TagPill extends StatelessWidget {
   }
 }
 
-class _QuickFacts extends StatelessWidget {
-  const _QuickFacts({required this.recipe, required this.s});
+class _RatingChip extends StatelessWidget {
+  const _RatingChip({required this.rating});
+
+  final double rating;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: palette.surfaceHigh,
+        borderRadius: BorderRadius.circular(AppRadius.pill),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Symbols.star, size: 16, fill: 1, color: palette.saffron),
+          const SizedBox(width: 4),
+          Text(
+            rating.toStringAsFixed(1),
+            style: AppTypography.labelBold.copyWith(color: palette.ink),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BentoStats extends StatelessWidget {
+  const _BentoStats({required this.recipe, required this.s});
 
   final Recipe recipe;
   final AppStrings s;
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.palette;
-    final rule = BorderSide(color: palette.outlineVariant.withOpacity(0.3));
-
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-      decoration: BoxDecoration(
-        border: Border(top: rule, bottom: rule),
-      ),
-      child: IntrinsicHeight(
-        child: Row(
-          children: [
-            _Fact(icon: Symbols.schedule, label: s.prepMin(recipe.prepMinutes)),
-            _FactDivider(color: palette.outlineVariant.withOpacity(0.3)),
-            _Fact(icon: Symbols.skillet, label: s.cookMin(recipe.cookMinutes)),
-            _FactDivider(color: palette.outlineVariant.withOpacity(0.3)),
-            _Fact(icon: Symbols.group, label: s.serves(recipe.servings)),
-          ],
+    return Row(
+      children: [
+        _BentoCell(
+          icon: Symbols.timer,
+          caption: s.time,
+          value: s.minutesLabel(recipe.totalMinutes),
         ),
-      ),
+        const SizedBox(width: 12),
+        _BentoCell(
+          icon: Symbols.local_fire_department,
+          caption: s.kcal,
+          value: '${recipe.macros.calories}',
+        ),
+        const SizedBox(width: 12),
+        _BentoCell(
+          icon: Symbols.restaurant,
+          caption: s.servings,
+          value: s.people(recipe.servings),
+        ),
+      ],
     );
   }
 }
 
-class _FactDivider extends StatelessWidget {
-  const _FactDivider({required this.color});
-
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) =>
-      Container(width: 1, height: 32, color: color);
-}
-
-class _Fact extends StatelessWidget {
-  const _Fact({required this.icon, required this.label});
+class _BentoCell extends StatelessWidget {
+  const _BentoCell({
+    required this.icon,
+    required this.caption,
+    required this.value,
+  });
 
   final IconData icon;
-  final String label;
+  final String caption;
+  final String value;
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
 
     return Expanded(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 24, weight: 300, color: palette.outline),
-          const SizedBox(height: AppSpacing.xxs),
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            style:
-                AppTypography.labelSm.copyWith(color: palette.inkSecondary),
-          ),
-        ],
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.xs,
+          vertical: AppSpacing.sm,
+        ),
+        decoration: BoxDecoration(
+          color: palette.surfaceContainer,
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          border: Border.fromBorderSide(palette.hairline),
+        ),
+        child: Column(
+          children: [
+            Icon(icon, size: 22, weight: 300, color: palette.primary),
+            const SizedBox(height: 4),
+            Text(
+              caption,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.labelSm.copyWith(color: palette.inkSecondary),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              value,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.labelBold.copyWith(color: palette.ink),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -379,13 +461,17 @@ class _FloatingActions extends StatelessWidget {
   const _FloatingActions({
     required this.saved,
     required this.onSurface,
+    required this.shareLabel,
     required this.onBack,
+    required this.onShare,
     required this.onToggleSave,
   });
 
   final bool saved;
   final double onSurface;
+  final String shareLabel;
   final VoidCallback onBack;
+  final VoidCallback onShare;
   final VoidCallback onToggleSave;
 
   @override
@@ -403,11 +489,22 @@ class _FloatingActions extends StatelessWidget {
             onTap: onBack,
             semanticLabel: MaterialLocalizations.of(context).backButtonTooltip,
           ),
-          _GlassButton(
-            icon: Symbols.favorite,
-            onSurface: onSurface,
-            filled: saved,
-            onTap: onToggleSave,
+          Row(
+            children: [
+              _GlassButton(
+                icon: Symbols.share,
+                onSurface: onSurface,
+                onTap: onShare,
+                semanticLabel: shareLabel,
+              ),
+              const SizedBox(width: 12),
+              _GlassButton(
+                icon: Symbols.favorite,
+                onSurface: onSurface,
+                filled: saved,
+                onTap: onToggleSave,
+              ),
+            ],
           ),
         ],
       ),
@@ -446,7 +543,8 @@ class _GlassButton extends StatelessWidget {
               width: 40,
               height: 40,
               color: Color.lerp(
-                Colors.white.withOpacity(0.2),
+                (palette.isDark ? palette.background : Colors.white)
+                    .withOpacity(palette.isDark ? 0.5 : 0.2),
                 palette.surfaceLow,
                 onSurface,
               ),
@@ -458,7 +556,11 @@ class _GlassButton extends StatelessWidget {
                   size: 22,
                   weight: 300,
                   fill: filled ? 1 : 0,
-                  color: Color.lerp(Colors.white, palette.ink, onSurface),
+                  color: Color.lerp(
+                    palette.isDark ? palette.ink : Colors.white,
+                    palette.ink,
+                    onSurface,
+                  ),
                 ),
               ),
             ),
@@ -491,26 +593,35 @@ class _AddToBasketBar extends StatelessWidget {
             bottomInset > 0 ? bottomInset : AppSpacing.lg,
           ),
           decoration: BoxDecoration(
-            color: palette.surface.withOpacity(0.9),
+            color: (palette.isDark ? palette.background : palette.surface)
+                .withOpacity(0.86),
             border: Border(
               top: BorderSide(color: palette.outlineVariant.withOpacity(0.2)),
             ),
           ),
-          child: ElevatedButton(
-            onPressed: onPressed,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(Symbols.shopping_basket, size: 20, weight: 300),
-                const SizedBox(width: AppSpacing.xs),
-                Flexible(
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: AppRadius.button,
+              boxShadow: onPressed == null
+                  ? const []
+                  : AppShadows.actionOf(palette),
+            ),
+            child: ElevatedButton(
+              onPressed: onPressed,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Symbols.shopping_basket, size: 20, weight: 300),
+                  const SizedBox(width: AppSpacing.xs),
+                  Flexible(
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

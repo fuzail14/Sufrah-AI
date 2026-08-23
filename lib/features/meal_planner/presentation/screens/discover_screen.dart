@@ -10,9 +10,11 @@ import '../../../../core/router/app_routes.dart';
 import '../../../../core/router/app_shell.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/first_load_gate.dart';
 import '../../domain/discover_filter.dart';
 import '../controllers/discover_controller.dart';
 import '../widgets/discover_recipe_card.dart';
+import '../widgets/discover_skeleton.dart';
 
 /// Browse every dish that fits the active profile. Proves the same
 /// profile-driven filtering that powers the planner.
@@ -31,7 +33,9 @@ class DiscoverScreen extends ConsumerWidget {
     final bottomGap =
         kNavBarContentHeight + MediaQuery.viewPaddingOf(context).bottom + AppSpacing.xl;
 
-    return Scaffold(
+    return FirstLoadGate(
+      skeleton: const DiscoverSkeleton(),
+      child: Scaffold(
       body: SafeArea(
         bottom: false,
         child: CustomScrollView(
@@ -47,8 +51,10 @@ class DiscoverScreen extends ConsumerWidget {
                 children: [
                   Text(
                     s.navDiscover,
-                    style:
-                        AppTypography.displayMd.copyWith(color: palette.primary),
+                    style: AppTypography.forLocale(
+                      AppTypography.displayMd,
+                      isAr: isAr,
+                    ).copyWith(color: palette.primary),
                   ),
                   const SizedBox(height: AppSpacing.xxs),
                   Text(
@@ -58,6 +64,8 @@ class DiscoverScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: AppSpacing.xl),
                   const _SearchField(),
+                  const SizedBox(height: AppSpacing.md),
+                  const _CookFromClipCard(),
                   const SizedBox(height: AppSpacing.md),
                 ],
               ),
@@ -103,6 +111,7 @@ class DiscoverScreen extends ConsumerWidget {
           ],
         ),
       ),
+      ),
     );
   }
 }
@@ -134,13 +143,14 @@ class _SearchFieldState extends ConsumerState<_SearchField> {
       controller: _controller,
       onChanged: ref.read(discoverQueryProvider.notifier).set,
       textInputAction: TextInputAction.search,
+      textAlign: TextAlign.start,
       style: AppTypography.bodyMd.copyWith(color: palette.ink),
       decoration: InputDecoration(
         hintText: s.searchHint,
         hintStyle:
-            AppTypography.bodyMd.copyWith(color: palette.outlineVariant),
+            AppTypography.bodyMd.copyWith(color: palette.inkSecondary),
         filled: true,
-        fillColor: palette.surfaceHigh,
+        fillColor: palette.isDark ? palette.primaryTint : palette.surfaceHigh,
         prefixIcon:
             Icon(Symbols.search, weight: 300, color: palette.outline),
         suffixIcon: hasText
@@ -164,6 +174,55 @@ class _SearchFieldState extends ConsumerState<_SearchField> {
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.pill),
           borderSide: BorderSide(color: palette.primary.withOpacity(0.4)),
+        ),
+      ),
+    );
+  }
+}
+
+class _CookFromClipCard extends ConsumerWidget {
+  const _CookFromClipCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final s = ref.watch(stringsProvider);
+    final palette = context.palette;
+
+    return Material(
+      color: palette.primaryTint,
+      borderRadius: AppRadius.card,
+      child: InkWell(
+        onTap: () => context.push(AppRoutes.cookFromClip),
+        borderRadius: AppRadius.card,
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          child: Row(
+            children: [
+              Icon(
+                Symbols.movie,
+                color: palette.primary,
+                weight: 300,
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      s.cookFromClipCard,
+                      style: AppTypography.bodyLg.copyWith(color: palette.ink),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      s.cookFromClipCardBody,
+                      style: AppTypography.bodyMd
+                          .copyWith(color: palette.inkSecondary),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -202,7 +261,9 @@ class _FilterChips extends StatelessWidget {
             button: true,
             selected: isSelected,
             child: Material(
-              color: isSelected ? palette.primary : palette.surface,
+              color: isSelected
+                  ? palette.primaryContainer
+                  : (palette.isDark ? palette.primaryTint : palette.surface),
               shape: const StadiumBorder(),
               clipBehavior: Clip.antiAlias,
               child: InkWell(
@@ -215,6 +276,8 @@ class _FilterChips extends StatelessWidget {
                   child: Center(
                     child: Text(
                       filter.label(isAr),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: AppTypography.labelBold.copyWith(
                         color: isSelected ? palette.onPrimary : palette.ink,
                       ),

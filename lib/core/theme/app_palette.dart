@@ -4,7 +4,10 @@ import 'package:flutter/material.dart';
 /// [ThemeExtension] so light and dark values resolve from the widget tree
 /// instead of being hard-coded at call sites.
 ///
-/// Values mirror the Stitch design system export (`DESIGN.md`).
+/// Values follow the Stitch export (`DESIGN.md`) except the light background:
+/// DESIGN.md lists mint `#F5FBF5`, but the shipped HTML screens use warm sand
+/// `#FAF7F2`. We keep the sand on purpose — it is the "Warm Sand foundation"
+/// the screens were designed against.
 @immutable
 class AppPalette extends ThemeExtension<AppPalette> {
   const AppPalette({
@@ -76,6 +79,14 @@ class AppPalette extends ThemeExtension<AppPalette> {
   final Color scrim;
   final Color shadow;
 
+  /// True for the Obsidian palette — shadows give way to tonal layering.
+  bool get isDark => background.computeLuminance() < 0.5;
+
+  /// Hairline used on dark cards. Light mode relies on ambient shadow instead.
+  BorderSide get hairline => isDark
+      ? BorderSide(color: outlineVariant.withOpacity(0.3))
+      : BorderSide.none;
+
   static const AppPalette light = AppPalette(
     background: Color(0xFFFAF7F2),
     surface: Color(0xFFFFFFFF),
@@ -114,7 +125,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     surfaceHighest: Color(0xFF313633),
     primary: Color(0xFF74D9B0),
     primaryContainer: Color(0xFF178A66),
-    onPrimary: Color(0xFF003827),
+    onPrimary: Color(0xFF0C110F),
     primaryTint: Color(0xFF1C2521),
     primaryFixed: Color(0xFF91F6CB),
     saffron: Color(0xFFFEBA4A),

@@ -60,15 +60,15 @@ class RecipePhoto extends StatelessWidget {
                 begin: Alignment.bottomCenter,
                 end: Alignment.topCenter,
                 colors: [
-                  // Dark theme fades into the sheet colour so the overlap
-                  // does not flash a hard black band.
-                  (Theme.of(context).brightness == Brightness.dark
-                          ? palette.background
-                          : Colors.black)
-                      .withOpacity(scrimOpacity),
-                  Colors.black.withOpacity(0),
+                  // Dark theme fades into the page colour so the sheet
+                  // overlap does not flash a hard black band.
+                  (palette.isDark ? palette.background : Colors.black)
+                      .withOpacity(palette.isDark ? 0.9 : scrimOpacity),
+                  (palette.isDark ? palette.background : Colors.black)
+                      .withOpacity(palette.isDark ? 0.55 : 0),
+                  Colors.transparent,
                 ],
-                stops: [0, scrimStop],
+                stops: palette.isDark ? const [0, 0.45, 1] : [0, scrimStop, 1],
               ),
             ),
           ),

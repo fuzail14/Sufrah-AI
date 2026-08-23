@@ -64,6 +64,10 @@ extension GroceryAisleX on GroceryAisle {
   }
 }
 
+/// Known allergens we filter on. Peanut and sesame/tahini are the two
+/// most commonly reported in the KSA kitchens this app plans for.
+enum Allergen { peanut, sesame, addedSugar }
+
 class Ingredient {
   const Ingredient({
     required this.id,
@@ -76,6 +80,7 @@ class Ingredient {
     this.commonlyStocked = false,
     this.noteEn,
     this.noteAr,
+    this.allergens = const {},
   });
 
   final String id;
@@ -95,9 +100,48 @@ class Ingredient {
   final String? noteEn;
   final String? noteAr;
 
+  final Set<Allergen> allergens;
+
   String name(bool isAr) => isAr ? nameAr : nameEn;
   String unit(bool isAr) => isAr ? unitAr : unitEn;
   String? note(bool isAr) => isAr ? noteAr : noteEn;
+
+  /// True when the shopper's custom allergy text hits this line's name.
+  bool matchesCustom(String query) {
+    final q = query.trim().toLowerCase();
+    if (q.isEmpty) return false;
+    return nameEn.toLowerCase().contains(q) || nameAr.contains(query.trim());
+  }
+
+  bool get isSugary {
+    if (allergens.contains(Allergen.addedSugar)) return true;
+    final n = '${nameEn.toLowerCase()} $nameAr';
+    return n.contains('date') ||
+        n.contains('تمر') ||
+        n.contains('sugar') ||
+        n.contains('سكر') ||
+        n.contains('honey') ||
+        n.contains('عسل') ||
+        n.contains('syrup') ||
+        n.contains('قطر');
+  }
+
+  bool get hasPeanut {
+    if (allergens.contains(Allergen.peanut)) return true;
+    final n = '${nameEn.toLowerCase()} $nameAr';
+    return n.contains('peanut') || n.contains('فول سوداني');
+  }
+
+  bool get hasSesame {
+    if (allergens.contains(Allergen.sesame)) return true;
+    final n = '${nameEn.toLowerCase()} $nameAr';
+    return n.contains('tahini') ||
+        n.contains('tahina') ||
+        n.contains('tahnia') ||
+        n.contains('sesame') ||
+        n.contains('طحينة') ||
+        n.contains('سمسم');
+  }
 
   String quantityLabel(bool isAr) {
     final q = quantity == quantity.roundToDouble()

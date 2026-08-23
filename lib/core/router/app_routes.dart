@@ -18,6 +18,10 @@ class AppRoutes {
   static const String recipe = '/recipe/:id';
   static String recipePath(String id) => '/recipe/$id';
 
+  static const String rewards = '/rewards';
+  static const String subscription = '/subscription';
+  static const String cookFromClip = '/cook-from-clip';
+
   // Route names (for pushNamed / typed navigation).
   static const String nOnboarding = 'onboarding';
   static const String nConditions = 'conditions';
@@ -26,4 +30,7 @@ class AppRoutes {
   static const String nBasket = 'basket';
   static const String nAccount = 'account';
   static const String nRecipe = 'recipe';
+  static const String nRewards = 'rewards';
+  static const String nSubscription = 'subscription';
+  static const String nCookFromClip = 'cookFromClip';
 }

@@ -8,6 +8,7 @@ import '../../../../core/domain/entities/recipe.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/ltr_text.dart';
 import '../../../../core/widgets/recipe_photo.dart';
 
 /// A planned meal: full-bleed photograph, the dish, its three vital stats and
@@ -47,7 +48,8 @@ class MealSuggestionCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: palette.surface,
         borderRadius: AppRadius.card,
-        boxShadow: AppShadows.ambient,
+        border: Border.fromBorderSide(palette.hairline),
+        boxShadow: AppShadows.cardOf(palette),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,7 +66,7 @@ class MealSuggestionCard extends StatelessWidget {
                   PositionedDirectional(
                     top: AppSpacing.md,
                     start: AppSpacing.md,
-                    child: _SlotBadge(label: slot.label(isAr)),
+                    child: _SlotBadge(label: slot.label(isAr), isAr: isAr),
                   ),
                 ],
               ),
@@ -79,7 +81,10 @@ class MealSuggestionCard extends StatelessWidget {
                   onTap: onTap,
                   child: Text(
                     recipe.name(isAr),
-                    style: AppTypography.titleLg.copyWith(color: palette.ink),
+                    style: AppTypography.forLocale(
+                      AppTypography.titleLg,
+                      isAr: isAr,
+                    ).copyWith(color: palette.ink),
                   ),
                 ),
                 const SizedBox(height: AppSpacing.sm),
@@ -126,9 +131,10 @@ class MealSuggestionCard extends StatelessWidget {
 }
 
 class _SlotBadge extends StatelessWidget {
-  const _SlotBadge({required this.label});
+  const _SlotBadge({required this.label, required this.isAr});
 
   final String label;
+  final bool isAr;
 
   @override
   Widget build(BuildContext context) {
@@ -145,8 +151,11 @@ class _SlotBadge extends StatelessWidget {
           ),
           color: palette.surface.withOpacity(0.8),
           child: Text(
-            label.toUpperCase(),
-            style: AppTypography.labelXs.copyWith(color: palette.ink),
+            isAr ? label : label.toUpperCase(),
+            style: AppTypography.forLocale(
+              AppTypography.labelXs,
+              isAr: isAr,
+            ).copyWith(color: palette.ink),
           ),
         ),
       ),
@@ -181,11 +190,12 @@ class _StatRow extends StatelessWidget {
           Icon(items[i].$1, size: 18, weight: 300, color: palette.outline),
           const SizedBox(width: 6),
           Flexible(
-            child: Text(
+            child: LtrText(
               items[i].$2,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppTypography.labelSm.copyWith(color: palette.outline),
+              style: AppTypography.labelSm
+                  .copyWith(color: palette.inkSecondary),
             ),
           ),
         ],
@@ -210,7 +220,9 @@ class _CardButton extends StatelessWidget {
     final palette = context.palette;
 
     return Material(
-      color: filled ? palette.surfaceLow : Colors.transparent,
+      color: filled
+          ? (palette.isDark ? palette.surfaceContainer : palette.surfaceLow)
+          : Colors.transparent,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: AppRadius.button,

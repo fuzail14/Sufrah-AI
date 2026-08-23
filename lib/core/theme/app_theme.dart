@@ -99,7 +99,7 @@ class AppTheme {
         space: 1,
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: p.surface,
+        backgroundColor: isLight ? p.surface : p.primaryTint,
         selectedColor: p.primaryContainer,
         side: BorderSide.none,
         labelStyle: AppTypography.labelBold.copyWith(color: p.ink),
