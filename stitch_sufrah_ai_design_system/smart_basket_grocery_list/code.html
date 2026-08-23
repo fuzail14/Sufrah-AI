@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html class="bg-background" dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>Smart Basket</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#c6c3bf",
+                        "primary-fixed": "#aaf1d0",
+                        "surface-container": "#e9efea",
+                        "secondary-container": "#feba4a",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#614000",
+                        "on-secondary-fixed": "#281800",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#3f4944",
+                        "on-primary-fixed": "#002115",
+                        "secondary-fixed-dim": "#feba4a",
+                        "primary": "#00432f",
+                        "surface-tint": "#226a50",
+                        "surface-container-high": "#e4eae4",
+                        "surface": "#f5fbf5",
+                        "on-tertiary-fixed-variant": "#474743",
+                        "on-primary-fixed-variant": "#00513a",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "background": "#f5fbf5",
+                        "surface-container-low": "#eff5f0",
+                        "on-secondary-container": "#704b00",
+                        "inverse-on-surface": "#ecf2ed",
+                        "secondary-fixed": "#ffddb0",
+                        "inverse-surface": "#2c322e",
+                        "tertiary-container": "#51514d",
+                        "primary-fixed-dim": "#8fd5b5",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#bfc9c2",
+                        "surface-container-highest": "#dee4df",
+                        "surface-variant": "#dee4df",
+                        "primary-container": "#0e5c43",
+                        "tertiary-fixed-dim": "#c8c6c2",
+                        "on-surface": "#171d1a",
+                        "tertiary": "#3a3a37",
+                        "surface-dim": "#d5dcd6",
+                        "on-primary-container": "#8cd2b2",
+                        "on-tertiary-fixed": "#1c1c19",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#e5e2dd",
+                        "on-background": "#171d1a",
+                        "inverse-primary": "#8fd5b5",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#f5fbf5",
+                        "outline": "#6f7973",
+                        "error": "#ba1a1a",
+                        "secondary": "#805600"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "24px",
+                        "base": "8px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "gutter": "16px",
+                        "margin-mobile": "20px",
+                        "stack-xl": "40px"
+                    },
+                    "fontFamily": {
+                        "numeral-xl": ["IBM Plex Sans Arabic"],
+                        "body-lg": ["IBM Plex Sans Arabic"],
+                        "display-lg": ["IBM Plex Sans Arabic"],
+                        "display-md": ["IBM Plex Sans Arabic"],
+                        "body-md": ["IBM Plex Sans Arabic"],
+                        "label-sm": ["IBM Plex Sans Arabic"],
+                        "label-bold": ["IBM Plex Sans Arabic"]
+                    },
+                    "fontSize": {
+                        "numeral-xl": ["32px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+                        "display-lg": ["34px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-md": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "600" }],
+                        "label-bold": ["13px", { "lineHeight": "16px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+        .pt-safe { padding-top: env(safe-area-inset-top); }
+        
+        .ambient-shadow {
+            box-shadow: 0 8px 32px rgba(23, 29, 26, 0.04);
+        }
+        .sheet-shadow {
+            box-shadow: 0 -4px 32px rgba(23, 29, 26, 0.08);
+        }
+    </style>
+</head>
+<body class="text-on-background font-body-md antialiased overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar from JSON -->
+<header class="bg-surface dark:bg-surface text-primary dark:text-primary-fixed font-display-md text-display-md-mobile docked full-width top-0 flat no shadows flex justify-between items-center px-margin-mobile h-16 w-full z-50 sticky pt-safe">
+<button class="text-on-surface hover:bg-surface-container-low transition-colors active:scale-95 transition-transform p-2 -ml-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-display-md text-display-md text-primary dark:text-primary-fixed flex-1 text-center font-bold">Smart Basket</h1>
+<button class="text-error font-body-md text-body-md hover:bg-surface-container-low transition-colors active:scale-95 transition-transform p-2 -mr-2 rounded-full flex items-center justify-center">
+            Clear
+        </button>
+</header>
+<main class="px-margin-mobile pb-48 pt-stack-sm flex flex-col gap-stack-lg max-w-2xl mx-auto">
+<!-- Context Header -->
+<div class="text-center flex flex-col gap-1 items-center mb-stack-md">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">18 items · aggregated from your week</span>
+<div class="h-[1px] w-12 bg-outline-variant mt-3 rounded-full"></div>
+</div>
+<!-- Section: Produce -->
+<section class="flex flex-col gap-stack-sm">
+<div class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="eco">eco</span>
+<h2 class="font-body-lg text-body-lg text-on-surface">Produce</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-auto bg-surface-container py-1 px-2 rounded-full">6</span>
+</div>
+<div class="bg-surface-container-lowest rounded-[24px] ambient-shadow overflow-hidden flex flex-col">
+<!-- Item -->
+<div class="flex items-center justify-between p-stack-md border-b border-surface-container-highest last:border-0 hover:bg-surface-bright transition-colors cursor-pointer group">
+<div class="flex items-center gap-stack-md">
+<div class="w-5 h-5 rounded-full border border-outline flex items-center justify-center group-active:scale-90 transition-transform">
+<!-- Checked state would have material icon check -->
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">Tomatoes, Vine</span>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Roma or Cherry</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-bold text-label-bold text-secondary bg-secondary-container px-2 py-0.5 rounded-full">×3</span>
+<span class="font-body-md text-body-md text-on-surface">800 g</span>
+</div>
+</div>
+<!-- Item -->
+<div class="flex items-center justify-between p-stack-md border-b border-surface-container-highest last:border-0 hover:bg-surface-bright transition-colors cursor-pointer group">
+<div class="flex items-center gap-stack-md">
+<div class="w-5 h-5 rounded-full border border-outline flex items-center justify-center group-active:scale-90 transition-transform">
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">Fresh Parsley</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-body-md text-body-md text-on-surface">2 bunches</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Meat & Poultry -->
+<section class="flex flex-col gap-stack-sm">
+<div class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="set_meal">set_meal</span>
+<h2 class="font-body-lg text-body-lg text-on-surface">Meat &amp; Poultry</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-auto bg-surface-container py-1 px-2 rounded-full">2</span>
+</div>
+<div class="bg-surface-container-lowest rounded-[24px] ambient-shadow overflow-hidden flex flex-col">
+<div class="flex items-center justify-between p-stack-md border-b border-surface-container-highest last:border-0 hover:bg-surface-bright transition-colors cursor-pointer group">
+<div class="flex items-center gap-stack-md">
+<div class="w-5 h-5 rounded-full border border-outline flex items-center justify-center group-active:scale-90 transition-transform">
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">Chicken Breast</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Boneless, Skinless</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-body-md text-body-md text-on-surface">1.2 kg</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Sheet Export Panel -->
+<div class="fixed bottom-0 left-0 right-0 bg-surface-container-lowest sheet-shadow rounded-t-[32px] z-[60] pb-safe flex flex-col px-margin-mobile pt-4 pb-stack-lg transition-transform duration-300 ease-out transform translate-y-0">
+<div class="w-12 h-1.5 bg-surface-variant rounded-full mx-auto mb-stack-md"></div>
+<div class="flex items-center justify-between mb-stack-md">
+<h3 class="font-body-lg text-body-lg text-on-surface font-semibold">Ready to export</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">18 items</span>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<button class="w-full bg-[#FCE000] text-black h-[56px] rounded-xl font-body-lg text-body-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+<span>noon Grocery</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="open_in_new">open_in_new</span>
+</button>
+<button class="w-full bg-[#E50000] text-white h-[56px] rounded-xl font-body-lg text-body-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+<span>HungerStation</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="open_in_new">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- BottomNavBar from JSON - Contextually suppressed because of bottom sheet export actions focusing the user on a transaction -->
+<!-- Nav is suppressed to prioritize the Canvas/Export flow -->
+</body></html>

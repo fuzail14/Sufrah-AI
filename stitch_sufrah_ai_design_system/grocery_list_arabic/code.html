@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Sufrah - Grocery Shopping List</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error": "#ffffff",
+                      "inverse-on-surface": "#ecf2ed",
+                      "error-container": "#ffdad6",
+                      "surface-tint": "#226a50",
+                      "tertiary-fixed-dim": "#c8c6c2",
+                      "surface-container-highest": "#dee4df",
+                      "surface-container-high": "#e4eae4",
+                      "on-error-container": "#93000a",
+                      "on-primary": "#ffffff",
+                      "on-surface": "#171d1a",
+                      "on-primary-container": "#8cd2b2",
+                      "secondary-fixed": "#ffddb0",
+                      "surface-container-low": "#eff5f0",
+                      "on-tertiary-fixed-variant": "#474743",
+                      "error": "#ba1a1a",
+                      "primary-fixed-dim": "#8fd5b5",
+                      "surface": "#f5fbf5",
+                      "on-primary-fixed": "#002115",
+                      "inverse-surface": "#2c322e",
+                      "secondary-container": "#feba4a",
+                      "surface-container": "#e9efea",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed": "#281800",
+                      "tertiary-container": "#51514d",
+                      "secondary": "#805600",
+                      "on-tertiary-container": "#c6c3bf",
+                      "tertiary-fixed": "#e5e2dd",
+                      "surface-bright": "#f5fbf5",
+                      "inverse-primary": "#8fd5b5",
+                      "primary-container": "#0e5c43",
+                      "primary": "#00432f",
+                      "on-tertiary-fixed": "#1c1c19",
+                      "tertiary": "#3a3a37",
+                      "primary-fixed": "#aaf1d0",
+                      "secondary-fixed-dim": "#feba4a",
+                      "on-surface-variant": "#3f4944",
+                      "on-background": "#171d1a",
+                      "outline-variant": "#bfc9c2",
+                      "surface-variant": "#dee4df",
+                      "surface-dim": "#d5dcd6",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed-variant": "#00513a",
+                      "on-secondary-container": "#704b00",
+                      "outline": "#6f7973",
+                      "background": "#f5fbf5",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed-variant": "#614000"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-xl": "40px",
+                      "gutter": "16px",
+                      "stack-sm": "8px",
+                      "stack-md": "16px",
+                      "base": "8px",
+                      "stack-lg": "24px",
+                      "margin-mobile": "20px"
+              },
+              "fontFamily": {
+                      "display-md": [
+                              "IBM Plex Sans Arabic"
+                      ],
+                      "label-bold": [
+                              "IBM Plex Sans Arabic"
+                      ],
+                      "display-lg": [
+                              "IBM Plex Sans Arabic"
+                      ],
+                      "numeral-xl": [
+                              "IBM Plex Sans Arabic"
+                      ],
+                      "body-md": [
+                              "IBM Plex Sans Arabic"
+                      ],
+                      "label-sm": [
+                              "IBM Plex Sans Arabic"
+                      ],
+                      "body-lg": [
+                              "IBM Plex Sans Arabic"
+                      ]
+              },
+              "fontSize": {
+                      "display-md": [
+                              "28px",
+                              {
+                                      "lineHeight": "34px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-bold": [
+                              "13px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "34px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "numeral-xl": [
+                              "32px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "15px",
+                              {
+                                      "lineHeight": "22px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "14px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .shadow-ambient {
+            box-shadow: 0 8px 32px rgba(23, 29, 26, 0.06);
+        }
+        .checkbox-custom:checked + div {
+            background-color: #0e5c43; /* primary-container */
+            border-color: #0e5c43;
+        }
+        .checkbox-custom:checked + div .material-symbols-outlined {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="sticky bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md font-display-md text-display-md docked full-width top-0 bg-transparent flex justify-between items-center w-full px-margin-mobile py-stack-md max-w-7xl mx-auto z-40 shadow-none">
+<div class="flex items-center gap-gutter">
+<!-- Leading Avatar -->
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant/30 flex-shrink-0">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A sophisticated macro shot of fresh herbs and spices on a dark slate background, warm directional lighting emphasizing texture, embodying a premium culinary editorial style, shallow depth of field, high contrast, minimalist composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDBAFClNEs0soUYc_H0DxDPccBO2rvcZ3x-Dx6ECz91u6vDmy8WQCQ90QAeLVdDRPC6rQBGuDuTmbcZX63sQl1LliBmp5nmDFFh2iL2SiQv0DnNql9-Q7mPllDCgL0D6r5HqnG1W7OhwjG4u4ng0aSL4Zef5siGGNsSyINqWshJAz2yuMq54_y0ZbGTHfh5vxcALAelL2-nhFK2UInrcSfUjcZZQ03nalYqPPxh1NEswKxF302fEV0SA"/>
+</div>
+<h1 class="font-display-md text-display-md text-primary dark:text-primary-fixed tracking-tight">Sufrah</h1>
+</div>
+<!-- Trailing Icon -->
+<button aria-label="Settings" class="w-10 h-10 flex items-center justify-center text-primary dark:text-primary-fixed hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto px-margin-mobile pt-stack-md flex flex-col gap-stack-lg">
+<!-- Header Section -->
+<section class="flex flex-col gap-stack-sm">
+<h2 class="font-display-lg text-display-lg text-on-surface">المقاضي</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-prose">المكونات الناقصة من خطة وجبات هذا الأسبوع. يمكنك تصدير القائمة مباشرة إلى تطبيقات التوصيل.</p>
+</section>
+<!-- Categories Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Category Card: Produce -->
+<div class="bg-surface-container-lowest rounded-[24px] p-[20px] shadow-ambient flex flex-col gap-stack-md border border-surface-variant/50">
+<div class="flex items-center gap-base">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="nutrition">nutrition</span>
+</div>
+<h3 class="font-body-lg text-body-lg text-on-surface">الخضار والفواكه</h3>
+</div>
+<ul class="flex flex-col gap-stack-sm">
+<li class="flex items-center justify-between group">
+<label class="flex items-center gap-base cursor-pointer flex-1">
+<input class="sr-only checkbox-custom" type="checkbox"/>
+<div class="w-6 h-6 rounded border border-outline flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[16px] text-on-primary-container opacity-0 transition-opacity" data-icon="check">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">طماطم كرزية</span>
+</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">500 جرام</span>
+</li>
+<li class="flex items-center justify-between group">
+<label class="flex items-center gap-base cursor-pointer flex-1">
+<input class="sr-only checkbox-custom" type="checkbox"/>
+<div class="w-6 h-6 rounded border border-outline flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[16px] text-on-primary-container opacity-0 transition-opacity" data-icon="check">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">سبانخ طازجة</span>
+</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 حزمة</span>
+</li>
+<li class="flex items-center justify-between group">
+<label class="flex items-center gap-base cursor-pointer flex-1">
+<input class="sr-only checkbox-custom" type="checkbox"/>
+<div class="w-6 h-6 rounded border border-outline flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[16px] text-on-primary-container opacity-0 transition-opacity" data-icon="check">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">ليمون</span>
+</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">1 كيلو</span>
+</li>
+</ul>
+</div>
+<!-- Category Card: Meats -->
+<div class="bg-surface-container-lowest rounded-[24px] p-[20px] shadow-ambient flex flex-col gap-stack-md border border-surface-variant/50">
+<div class="flex items-center gap-base">
+<div class="w-10 h-10 rounded-full bg-error-container/30 flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined" data-icon="kebab_dining">kebab_dining</span>
+</div>
+<h3 class="font-body-lg text-body-lg text-on-surface">اللحوم والدواجن</h3>
+</div>
+<ul class="flex flex-col gap-stack-sm">
+<li class="flex items-center justify-between group">
+<label class="flex items-center gap-base cursor-pointer flex-1">
+<input class="sr-only checkbox-custom" type="checkbox"/>
+<div class="w-6 h-6 rounded border border-outline flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[16px] text-on-primary-container opacity-0 transition-opacity" data-icon="check">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">صدور دجاج</span>
+</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">1 كيلو</span>
+</li>
+<li class="flex items-center justify-between group">
+<label class="flex items-center gap-base cursor-pointer flex-1">
+<input class="sr-only checkbox-custom" type="checkbox"/>
+<div class="w-6 h-6 rounded border border-outline flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[16px] text-on-primary-container opacity-0 transition-opacity" data-icon="check">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">لحم مفروم بقر</span>
+</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">500 جرام</span>
+</li>
+</ul>
+</div>
+<!-- Category Card: Spices & Pantry -->
+<div class="bg-surface-container-lowest rounded-[24px] p-[20px] shadow-ambient flex flex-col gap-stack-md border border-surface-variant/50 md:col-span-2 lg:col-span-1">
+<div class="flex items-center gap-base">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="local_dining">local_dining</span>
+</div>
+<h3 class="font-body-lg text-body-lg text-on-surface">البهارات والمؤن</h3>
+</div>
+<ul class="flex flex-col gap-stack-sm">
+<li class="flex items-center justify-between group">
+<label class="flex items-center gap-base cursor-pointer flex-1">
+<input class="sr-only checkbox-custom" type="checkbox"/>
+<div class="w-6 h-6 rounded border border-outline flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[16px] text-on-primary-container opacity-0 transition-opacity" data-icon="check">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">زيت زيتون بكر</span>
+</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">500 مل</span>
+</li>
+<li class="flex items-center justify-between group">
+<label class="flex items-center gap-base cursor-pointer flex-1">
+<input class="sr-only checkbox-custom" type="checkbox"/>
+<div class="w-6 h-6 rounded border border-outline flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[16px] text-on-primary-container opacity-0 transition-opacity" data-icon="check">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">كمون مطحون</span>
+</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">عبوة صغيرة</span>
+</li>
+<li class="flex items-center justify-between group">
+<label class="flex items-center gap-base cursor-pointer flex-1">
+<input class="sr-only checkbox-custom" type="checkbox"/>
+<div class="w-6 h-6 rounded border border-outline flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[16px] text-on-primary-container opacity-0 transition-opacity" data-icon="check">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">أرز بسمتي</span>
+</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 كيلو</span>
+</li>
+</ul>
+</div>
+</section>
+<!-- Export to Delivery Partners -->
+<section class="mt-stack-xl bg-surface-container-low rounded-[24px] p-stack-lg flex flex-col items-center gap-stack-md text-center">
+<div class="w-16 h-16 rounded-full bg-primary-container/10 flex items-center justify-center text-primary mb-stack-sm">
+<span class="material-symbols-outlined text-[32px] font-light" data-icon="shopping_cart">shopping_cart</span>
+</div>
+<h3 class="font-display-md text-display-md text-on-surface">تصدير القائمة للتوصيل</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm mb-stack-sm">ارسل قائمة المقاضي مباشرة إلى تطبيق التوصيل المفضل لديك بخطوة واحدة.</p>
+<div class="flex flex-wrap justify-center gap-gutter w-full">
+<button class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-sm flex items-center justify-center min-w-[120px] hover:border-primary transition-colors hover:shadow-ambient flex-1 max-w-[160px]">
+<span class="font-label-bold text-label-bold text-on-surface">تطبيق نعناع</span>
+</button>
+<button class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-sm flex items-center justify-center min-w-[120px] hover:border-primary transition-colors hover:shadow-ambient flex-1 max-w-[160px]">
+<span class="font-label-bold text-label-bold text-on-surface">جاهز (بيكس)</span>
+</button>
+<button class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-sm flex items-center justify-center min-w-[120px] hover:border-primary transition-colors hover:shadow-ambient flex-1 max-w-[160px]">
+<span class="font-label-bold text-label-bold text-on-surface">مرسول</span>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile pb-8 pt-2 bg-surface dark:bg-surface-dim shadow-[0_-8px_32px_rgba(0,67,47,0.06)] docked full-width bottom-0 rounded-t-xl md:hidden">
+<a aria-label="الرئيسية" class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary transition-colors group w-16" href="#">
+<div class="px-4 py-1 rounded-full transition-colors group-active:scale-110 duration-300 ease-out flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+</div>
+<span class="font-label-sm text-label-sm mt-1">الرئيسية</span>
+</a>
+<a aria-label="خطتي" class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary transition-colors group w-16" href="#">
+<div class="px-4 py-1 rounded-full transition-colors group-active:scale-110 duration-300 ease-out flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+</div>
+<span class="font-label-sm text-label-sm mt-1">خطتي</span>
+</a>
+<a aria-label="المقاضي" class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed group w-16" href="#">
+<div class="bg-primary-container/10 px-4 py-1 rounded-full transition-transform group-active:scale-110 duration-300 ease-out flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="shopping_cart" data-weight="fill" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+</div>
+<span class="font-label-sm text-label-sm mt-1 font-bold">المقاضي</span>
+</a>
+<a aria-label="حسابي" class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary transition-colors group w-16" href="#">
+<div class="px-4 py-1 rounded-full transition-colors group-active:scale-110 duration-300 ease-out flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</div>
+<span class="font-label-sm text-label-sm mt-1">حسابي</span>
+</a>
+</nav>
+<!-- Desktop Nav Shell Padding Placeholder -->
+<div class="hidden md:block h-20 w-full"></div>
+</body></html>

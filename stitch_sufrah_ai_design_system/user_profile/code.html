@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="light" dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sufrah AI - Profile</title>
+<!-- Google Fonts: IBM Plex Sans Arabic -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed-variant": "#00513a",
+                    "on-surface": "#171d1a",
+                    "on-primary": "#ffffff",
+                    "tertiary": "#3a3a37",
+                    "on-surface-variant": "#3f4944",
+                    "on-tertiary-fixed": "#1c1c19",
+                    "on-primary-fixed": "#002115",
+                    "primary-container": "#0e5c43",
+                    "surface-container-low": "#eff5f0",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#ffddb0",
+                    "secondary-fixed-dim": "#feba4a",
+                    "on-secondary-container": "#704b00",
+                    "tertiary-container": "#51514d",
+                    "on-secondary-fixed": "#281800",
+                    "surface": "#f5fbf5",
+                    "primary-fixed": "#aaf1d0",
+                    "inverse-surface": "#2c322e",
+                    "surface-dim": "#d5dcd6",
+                    "on-background": "#171d1a",
+                    "surface-container-high": "#e4eae4",
+                    "tertiary-fixed": "#e5e2dd",
+                    "surface-container": "#e9efea",
+                    "surface-bright": "#f5fbf5",
+                    "primary-fixed-dim": "#8fd5b5",
+                    "surface-tint": "#226a50",
+                    "surface-container-highest": "#dee4df",
+                    "background": "#f5fbf5",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#614000",
+                    "secondary": "#805600",
+                    "on-tertiary-container": "#c6c3bf",
+                    "on-tertiary-fixed-variant": "#474743",
+                    "primary": "#00432f",
+                    "outline-variant": "#bfc9c2",
+                    "surface-variant": "#dee4df",
+                    "tertiary-fixed-dim": "#c8c6c2",
+                    "inverse-primary": "#8fd5b5",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "outline": "#6f7973",
+                    "on-primary-container": "#8cd2b2",
+                    "secondary-container": "#feba4a",
+                    "inverse-on-surface": "#ecf2ed"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "stack-xl": "40px",
+                    "base": "8px",
+                    "gutter": "16px",
+                    "stack-lg": "24px",
+                    "stack-md": "16px",
+                    "stack-sm": "8px"
+            },
+            "fontFamily": {
+                    "body-lg": ["IBM Plex Sans Arabic"],
+                    "label-bold": ["IBM Plex Sans Arabic"],
+                    "display-lg": ["IBM Plex Sans Arabic"],
+                    "display-md": ["IBM Plex Sans Arabic"],
+                    "label-sm": ["IBM Plex Sans Arabic"],
+                    "body-md": ["IBM Plex Sans Arabic"],
+                    "numeral-xl": ["IBM Plex Sans Arabic"]
+            },
+            "fontSize": {
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                    "label-bold": ["13px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "display-lg": ["34px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-md": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "600"}],
+                    "body-md": ["15px", {"lineHeight": "22px", "fontWeight": "400"}],
+                    "numeral-xl": ["32px", {"lineHeight": "32px", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Subtle ambient shadow for editorial feel */
+        .ambient-shadow {
+            box-shadow: 0 24px 32px -12px rgba(23, 29, 26, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32 flex flex-col relative overflow-x-hidden selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar (From JSON) -->
+<header class="w-full sticky top-0 z-50 bg-surface/80 backdrop-blur-md flex justify-between items-center px-margin-mobile py-4">
+<!-- Leading: Avatar -->
+<button class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant/30 hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<img alt="User profile portrait" class="w-full h-full object-cover" data-alt="A serene, high-quality close-up portrait of a user. The lighting is soft and natural, evoking a premium editorial aesthetic. The background is slightly out of focus, featuring warm, inviting tones that complement the minimalist UI design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-j27LuJt8JtrVCtILN87AtsYyavvgAoWXtZ9RW0ogs1WIsiqSlOyYeNvndEM74mQOr3po7oHgJRa0EgEveHB0gn6MDR_Nn3oIhSE3SAMTjQEJR2nLaDk-18Jg-4BpDFSNulAD54Xh9GDSV65XxNVoYkjDiOEqElfjBjnHNBcFZcb3RnrNzri70292Icz1k0qVRd0qYXcTQQPO3D0nGl1H3nlPlrWwg1q03fucLQOsg9Nbr1x_r4g5nQ"/>
+</button>
+<!-- Headline -->
+<div class="font-display-md text-display-md text-primary tracking-tight">
+            Nourish
+        </div>
+<!-- Trailing: Icon -->
+<button class="w-10 h-10 flex items-center justify-center text-primary hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined text-[28px]">notifications</span>
+</button>
+</header>
+<main class="flex-1 px-margin-mobile flex flex-col gap-stack-lg pt-stack-sm">
+<!-- Section Header -->
+<header>
+<h1 class="font-display-lg text-display-lg text-on-surface">Profile</h1>
+</header>
+<!-- Hero Profile Card -->
+<section class="w-full rounded-[24px] bg-gradient-to-br from-primary to-primary-container p-stack-lg text-on-primary ambient-shadow overflow-hidden relative isolate">
+<!-- Decorative background element for depth -->
+<div class="absolute -right-8 -top-8 w-40 h-40 bg-white/5 rounded-full blur-2xl -z-10 pointer-events-none"></div>
+<div class="flex items-center gap-gutter mb-stack-md">
+<div class="w-[72px] h-[72px] rounded-full overflow-hidden border-2 border-white/20 shrink-0">
+<img alt="Large user avatar" class="w-full h-full object-cover" data-alt="A tranquil, stylized profile image suitable for a premium health app. The subject is well-lit with soft, studio-quality lighting, set against a calm, deep green gradient background that echoes quiet confidence and wellness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTxpJQ4MMnVWRk1sSjlgy_ivYNrs0hTCdbhVlc0pEfyToHNrxRdEJo4DPGEWUWxOQ_0_f_FnmFViBJ8mjid8ETdhNUjUxzE2VoZ1ujxtdFgOTX8Hx8c9vT-UMyKcJn0V3NY7KGfsnR4YA-iojNP1QC_R_MJWxv6VroFKkNfIEiWLSMcJWeZiGXY3hTiCeFYapKbATWxpYltFprW77iEwyQahKOZHcl2nsYMACVqbWq9EClauvOrWvbQA"/>
+</div>
+<div class="flex flex-col justify-center">
+<span class="font-label-sm text-label-sm text-white/70 uppercase tracking-wider">Active profile</span>
+<h2 class="font-display-md text-display-md text-white mt-1 leading-tight">Medical Diet</h2>
+</div>
+</div>
+<div class="flex flex-wrap gap-base">
+<div class="rounded-full bg-white/15 border border-white/10 backdrop-blur-md px-4 py-1.5 font-label-bold text-label-bold text-white flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">water_drop</span>
+                    Diabetes
+                </div>
+<div class="rounded-full bg-white/15 border border-white/10 backdrop-blur-md px-4 py-1.5 font-label-bold text-label-bold text-white flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">favorite</span>
+                    Hypertension
+                </div>
+</div>
+</section>
+<!-- Stats Row -->
+<section class="grid grid-cols-3 gap-base">
+<div class="bg-surface rounded-2xl p-stack-md flex flex-col items-center justify-center text-center ambient-shadow border border-surface-variant/50">
+<span class="font-numeral-xl text-numeral-xl text-primary tracking-tight">5</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Plans accepted</span>
+</div>
+<div class="bg-surface rounded-2xl p-stack-md flex flex-col items-center justify-center text-center ambient-shadow border border-surface-variant/50">
+<span class="font-numeral-xl text-numeral-xl text-primary tracking-tight">12</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Meals cooked</span>
+</div>
+<div class="bg-surface rounded-2xl p-stack-md flex flex-col items-center justify-center text-center ambient-shadow border border-surface-variant/50">
+<span class="font-numeral-xl text-numeral-xl text-primary tracking-tight">1,940</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Avg. daily kcal</span>
+</div>
+</section>
+<!-- Settings List -->
+<section class="bg-surface rounded-[24px] ambient-shadow border border-surface-variant/30 overflow-hidden flex flex-col mb-stack-xl">
+<!-- Language -->
+<button class="w-full flex items-center justify-between p-stack-md border-b border-outline-variant/30 hover:bg-surface-container-low transition-colors text-left active:bg-surface-variant/50">
+<div class="flex items-center gap-gutter text-on-surface">
+<span class="material-symbols-outlined text-outline">language</span>
+<span class="font-body-lg text-body-lg">Language</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="font-body-md text-body-md">English</span>
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</div>
+</button>
+<!-- Edit health profile -->
+<button class="w-full flex items-center justify-between p-stack-md border-b border-outline-variant/30 hover:bg-surface-container-low transition-colors text-left active:bg-surface-variant/50">
+<div class="flex items-center gap-gutter text-on-surface">
+<span class="material-symbols-outlined text-outline">monitor_heart</span>
+<span class="font-body-lg text-body-lg">Edit health profile</span>
+</div>
+<div class="flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</div>
+</button>
+<!-- Daily calorie target -->
+<button class="w-full flex items-center justify-between p-stack-md border-b border-outline-variant/30 hover:bg-surface-container-low transition-colors text-left active:bg-surface-variant/50">
+<div class="flex items-center gap-gutter text-on-surface">
+<span class="material-symbols-outlined text-outline">ads_click</span>
+<span class="font-body-lg text-body-lg">Daily calorie target</span>
+</div>
+<div class="flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</div>
+</button>
+<!-- Notifications -->
+<button class="w-full flex items-center justify-between p-stack-md border-b border-outline-variant/30 hover:bg-surface-container-low transition-colors text-left active:bg-surface-variant/50">
+<div class="flex items-center gap-gutter text-on-surface">
+<span class="material-symbols-outlined text-outline">notifications_active</span>
+<span class="font-body-lg text-body-lg">Notifications</span>
+</div>
+<div class="flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</div>
+</button>
+<!-- Connected stores -->
+<button class="w-full flex items-center justify-between p-stack-md border-b border-outline-variant/30 hover:bg-surface-container-low transition-colors text-left active:bg-surface-variant/50">
+<div class="flex items-center gap-gutter text-on-surface">
+<span class="material-symbols-outlined text-outline">storefront</span>
+<span class="font-body-lg text-body-lg">Connected stores</span>
+</div>
+<div class="flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</div>
+</button>
+<!-- Help & support -->
+<button class="w-full flex items-center justify-between p-stack-md hover:bg-surface-container-low transition-colors text-left active:bg-surface-variant/50">
+<div class="flex items-center gap-gutter text-on-surface">
+<span class="material-symbols-outlined text-outline">help</span>
+<span class="font-body-lg text-body-lg">Help &amp; support</span>
+</div>
+<div class="flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</div>
+</button>
+</section>
+</main>
+<!-- BottomNavBar (From JSON) -->
+<nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md rounded-full bg-surface-container/90 backdrop-blur-xl shadow-[0_24px_32px_-12px_rgba(14,92,67,0.08)] z-50 flex justify-around items-center px-2 py-2">
+<!-- Tab 1: الرئيسية -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-primary active:scale-90 transition-all duration-300 cubic-bezier(0.34, 1.56, 0.64, 1)">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="font-label-bold text-label-bold mt-1">الرئيسية</span>
+</button>
+<!-- Tab 2: خطتي -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-primary active:scale-90 transition-all duration-300 cubic-bezier(0.34, 1.56, 0.64, 1)">
+<span class="material-symbols-outlined text-[24px]">restaurant_menu</span>
+<span class="font-label-bold text-label-bold mt-1">خطتي</span>
+</button>
+<!-- Tab 3: المقاضي -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-primary active:scale-90 transition-all duration-300 cubic-bezier(0.34, 1.56, 0.64, 1)">
+<span class="material-symbols-outlined text-[24px]">shopping_basket</span>
+<span class="font-label-bold text-label-bold mt-1">المقاضي</span>
+</button>
+<!-- Tab 4: حسابي (Active) -->
+<button class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-full px-5 py-2.5 active:scale-90 transition-all duration-300 cubic-bezier(0.34, 1.56, 0.64, 1)">
+<span class="material-symbols-outlined icon-fill text-[24px]">person</span>
+<span class="font-label-bold text-label-bold mt-1">حسابي</span>
+</button>
+</nav>
+</body></html>

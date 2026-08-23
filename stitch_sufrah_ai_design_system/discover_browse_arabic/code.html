@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>Sufrah AI - Discover</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: IBM Plex Sans Arabic -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config from Brand Anchors -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "on-error-container": "#93000a",
+                            "surface-container-highest": "#dee4df",
+                            "surface-variant": "#dee4df",
+                            "surface-container": "#e9efea",
+                            "on-primary": "#ffffff",
+                            "on-surface-variant": "#3f4944",
+                            "secondary-container": "#feba4a",
+                            "on-error": "#ffffff",
+                            "on-background": "#171d1a",
+                            "on-tertiary": "#ffffff",
+                            "on-secondary-fixed-variant": "#614000",
+                            "secondary-fixed": "#ffddb0",
+                            "tertiary": "#3a3a37",
+                            "surface-bright": "#f5fbf5",
+                            "on-primary-fixed": "#002115",
+                            "surface-tint": "#226a50",
+                            "error": "#ba1a1a",
+                            "on-tertiary-container": "#c6c3bf",
+                            "surface": "#f5fbf5",
+                            "tertiary-container": "#51514d",
+                            "surface-dim": "#d5dcd6",
+                            "on-secondary-container": "#704b00",
+                            "outline-variant": "#bfc9c2",
+                            "inverse-primary": "#8fd5b5",
+                            "on-primary-container": "#8cd2b2",
+                            "inverse-surface": "#2c322e",
+                            "outline": "#6f7973",
+                            "tertiary-fixed": "#e5e2dd",
+                            "secondary-fixed-dim": "#feba4a",
+                            "surface-container-high": "#e4eae4",
+                            "on-tertiary-fixed-variant": "#474743",
+                            "surface-container-low": "#eff5f0",
+                            "primary-fixed": "#aaf1d0",
+                            "tertiary-fixed-dim": "#c8c6c2",
+                            "primary-container": "#0e5c43",
+                            "on-primary-fixed-variant": "#00513a",
+                            "background": "#f5fbf5",
+                            "inverse-on-surface": "#ecf2ed",
+                            "on-secondary": "#ffffff",
+                            "error-container": "#ffdad6",
+                            "on-secondary-fixed": "#281800",
+                            "primary-fixed-dim": "#8fd5b5",
+                            "primary": "#00432f",
+                            "on-tertiary-fixed": "#1c1c19",
+                            "on-surface": "#171d1a",
+                            "secondary": "#805600",
+                            "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "gutter": "16px",
+                            "stack-xl": "40px",
+                            "stack-lg": "24px",
+                            "margin-mobile": "20px",
+                            "stack-md": "16px",
+                            "stack-sm": "8px",
+                            "base": "8px"
+                    },
+                    "fontFamily": {
+                            "display-md": [
+                                    "IBM Plex Sans Arabic"
+                            ],
+                            "label-bold": [
+                                    "IBM Plex Sans Arabic"
+                            ],
+                            "body-lg": [
+                                    "IBM Plex Sans Arabic"
+                            ],
+                            "label-sm": [
+                                    "IBM Plex Sans Arabic"
+                            ],
+                            "numeral-xl": [
+                                    "IBM Plex Sans Arabic"
+                            ],
+                            "display-lg": [
+                                    "IBM Plex Sans Arabic"
+                            ],
+                            "body-md": [
+                                    "IBM Plex Sans Arabic"
+                            ]
+                    },
+                    "fontSize": {
+                            "display-md": [
+                                    "28px",
+                                    {
+                                            "lineHeight": "34px",
+                                            "letterSpacing": "-0.01em",
+                                            "fontWeight": "700"
+                                    }
+                            ],
+                            "label-bold": [
+                                    "13px",
+                                    {
+                                            "lineHeight": "16px",
+                                            "fontWeight": "600"
+                                    }
+                            ],
+                            "body-lg": [
+                                    "16px",
+                                    {
+                                            "lineHeight": "24px",
+                                            "fontWeight": "500"
+                                    }
+                            ],
+                            "label-sm": [
+                                    "12px",
+                                    {
+                                            "lineHeight": "14px",
+                                            "fontWeight": "600"
+                                    }
+                            ],
+                            "numeral-xl": [
+                                    "32px",
+                                    {
+                                            "lineHeight": "32px",
+                                            "fontWeight": "700"
+                                    }
+                            ],
+                            "display-lg": [
+                                    "34px",
+                                    {
+                                            "lineHeight": "40px",
+                                            "letterSpacing": "-0.02em",
+                                            "fontWeight": "700"
+                                    }
+                            ],
+                            "body-md": [
+                                    "15px",
+                                    {
+                                            "lineHeight": "22px",
+                                            "fontWeight": "400"
+                                    }
+                            ]
+                    }
+            },
+                },
+            }
+    </script>
+<style>
+        /* Custom Utilities */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Fine-line icon overrides */
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Ambient Shadows */
+        .ambient-shadow {
+            box-shadow: 0 24px 32px -12px rgba(23, 29, 26, 0.04), 0 4px 12px -4px rgba(23, 29, 26, 0.02);
+        }
+        
+        /* Scrim for imagery */
+        .image-scrim {
+            background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 40%);
+        }
+
+        /* Staggered Grid for Masonry-like look on pure CSS */
+        .staggered-col {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .staggered-col:nth-child(2) {
+            margin-top: 24px;
+        }
+    </style>
+</head>
+<body class="bg-[#FAF7F2] text-on-surface antialiased font-body-md min-h-screen pb-32">
+<!-- Main Container (Safe Area & Max Width) -->
+<main class="w-full max-w-md mx-auto pt-safe pb-safe px-margin-mobile relative">
+<!-- Top Header Area -->
+<header class="pt-8 pb-4">
+<h1 class="font-display-md text-display-md text-primary tracking-tight mb-1">Discover</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">34 recipes matched to your profile</p>
+</header>
+<!-- Search Bar -->
+<div class="mb-6 relative">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline">search</span>
+</div>
+<input class="w-full bg-surface-container-high text-on-surface rounded-full py-3.5 pl-12 pr-4 border-none placeholder:text-outline-variant focus:ring-2 focus:ring-primary/20 font-body-md text-body-md transition-shadow" placeholder="Search dishes or ingredients" type="text"/>
+</div>
+<!-- Filter Chips (Horizontal Scroll) -->
+<div class="overflow-x-auto hide-scrollbar -mx-margin-mobile px-margin-mobile mb-6">
+<div class="flex items-center gap-2 pb-2 w-max">
+<!-- Selected Chip -->
+<button class="bg-primary text-on-primary px-4 py-2 rounded-full font-label-bold text-label-bold transition-all active:scale-95 shadow-sm">
+                    All
+                </button>
+<!-- Unselected Chips -->
+<button class="bg-surface text-on-surface px-4 py-2 rounded-full font-label-bold text-label-bold ambient-shadow hover:bg-surface-container transition-all active:scale-95">
+                    Breakfast
+                </button>
+<button class="bg-surface text-on-surface px-4 py-2 rounded-full font-label-bold text-label-bold ambient-shadow hover:bg-surface-container transition-all active:scale-95">
+                    Lunch
+                </button>
+<button class="bg-surface text-on-surface px-4 py-2 rounded-full font-label-bold text-label-bold ambient-shadow hover:bg-surface-container transition-all active:scale-95">
+                    Dinner
+                </button>
+<button class="bg-surface text-on-surface px-4 py-2 rounded-full font-label-bold text-label-bold ambient-shadow hover:bg-surface-container transition-all active:scale-95">
+                    High Protein
+                </button>
+<button class="bg-surface text-on-surface px-4 py-2 rounded-full font-label-bold text-label-bold ambient-shadow hover:bg-surface-container transition-all active:scale-95">
+                    Low GI
+                </button>
+<button class="bg-surface text-on-surface px-4 py-2 rounded-full font-label-bold text-label-bold ambient-shadow hover:bg-surface-container transition-all active:scale-95">
+                    Gluten-Free
+                </button>
+<button class="bg-surface text-on-surface px-4 py-2 rounded-full font-label-bold text-label-bold ambient-shadow hover:bg-surface-container transition-all active:scale-95">
+                    Traditional
+                </button>
+<button class="bg-surface text-on-surface px-4 py-2 rounded-full font-label-bold text-label-bold ambient-shadow hover:bg-surface-container transition-all active:scale-95">
+                    Under 30 min
+                </button>
+</div>
+</div>
+<!-- Recipe Grid (Two Column Staggered) -->
+<div class="grid grid-cols-2 gap-4">
+<!-- Column 1 -->
+<div class="staggered-col">
+<!-- Card 1: Classic Chicken Mandi -->
+<article class="bg-surface rounded-[20px] ambient-shadow overflow-hidden flex flex-col group cursor-pointer">
+<div class="relative w-full aspect-[4/5] overflow-hidden rounded-t-[20px] bg-surface-container-high">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A top-down view of a traditional Middle Eastern chicken Mandi dish. A beautifully roasted, golden-brown half chicken rests on a bed of vibrant, spiced yellow rice, garnished with toasted almonds and fresh parsley. The scene is shot with soft, natural lighting creating a warm, inviting, editorial food magazine aesthetic. Set against a clean, light surface with high-end culinary appeal." loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyM63MW_tyZ0d0bXvIYGu4ex4htfcMdCXNPp9IGNTqms0dHn6FpOXTn__wQXIu89MsQV8e2iMkMVc_xiBpcgoIpO58qAiYySTUv8IcrZLBZagEWs1XC-62NfPLnYfRGPKLn1LKDU2SsCmL8L_uTFmacXHp-ef_5VUgDAHcoWBueAouc2CrWphTcRgc38KscVB-PiP1p_6FOl0MDawytEtdppdxDEekrrDqmyOI5kdIdsmaFPgsVpnOyQ"/>
+<!-- Scrim -->
+<div class="absolute inset-0 image-scrim rounded-t-[20px]"></div>
+<!-- Top Right Action -->
+<button aria-label="Save recipe" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-primary transition-colors z-10">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<!-- Bottom Left Badge -->
+<div class="absolute bottom-3 left-3 px-2 py-1 bg-surface/80 backdrop-blur-md rounded-lg flex items-center gap-1 z-10">
+<span class="material-symbols-outlined text-[12px] text-on-surface-variant">schedule</span>
+<span class="font-label-sm text-label-sm text-on-surface">65 min</span>
+</div>
+</div>
+<div class="p-3 flex flex-col gap-2">
+<h3 class="font-body-lg text-body-lg text-on-surface line-clamp-2 leading-tight">Classic Chicken Mandi</h3>
+<!-- Macros Row -->
+<div class="flex items-center gap-1.5 flex-wrap mt-auto pt-1">
+<!-- Kcal -->
+<div class="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-[10px]">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+                                620 kcal
+                            </div>
+<!-- P -->
+<div class="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-primary/10 text-primary-fixed-variant font-label-sm text-[10px]">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                42g P
+                            </div>
+<!-- C -->
+<div class="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-secondary-container/20 text-on-secondary-container font-label-sm text-[10px]">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                                65g C
+                            </div>
+</div>
+</div>
+</article>
+<!-- Card 2: Low-Sodium Saleeg -->
+<article class="bg-surface rounded-[20px] ambient-shadow overflow-hidden flex flex-col group cursor-pointer">
+<div class="relative w-full aspect-[4/5] overflow-hidden rounded-t-[20px] bg-surface-container-high">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A comforting bowl of creamy Saleeg, a traditional Hijazi white rice and milk dish, topped with tender shreds of poached chicken and a swirl of melted ghee. Served in an artisanal ceramic bowl on a light linen cloth. The lighting is soft and airy, conveying a sense of warmth and healthy, low-sodium comfort food in a premium editorial style." loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoFpnX6PZ-fiBdRhd8Z5zk8biDeK9MsLL8os1CKzeilSlbOrzJmQy4ECN6a9vB2v2obp0rcirVI9PWKr09Ee7zZhlBMaYYmZahr3nOLAu3TY5wJE8i57b6zbt3DcVxMepUoKvpAl37xBlDvMZpn53EKvtjkMVoTML04o9f9ldziQJaMqfqRe_A9i8Z7cPfPBot1EaZuLd7DU4nP9__W5Kz73rt1JZ1zXtPxFgR6xl9og_mMCJ1OvoYzQ"/>
+<!-- Scrim -->
+<div class="absolute inset-0 image-scrim rounded-t-[20px]"></div>
+<!-- Top Right Action -->
+<button aria-label="Save recipe" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-primary transition-colors z-10">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<!-- Bottom Left Badge -->
+<div class="absolute bottom-3 left-3 px-2 py-1 bg-surface/80 backdrop-blur-md rounded-lg flex items-center gap-1 z-10">
+<span class="material-symbols-outlined text-[12px] text-on-surface-variant">schedule</span>
+<span class="font-label-sm text-label-sm text-on-surface">45 min</span>
+</div>
+</div>
+<div class="p-3 flex flex-col gap-2">
+<h3 class="font-body-lg text-body-lg text-on-surface line-clamp-2 leading-tight">Low-Sodium Saleeg</h3>
+<!-- Macros Row -->
+<div class="flex items-center gap-1.5 flex-wrap mt-auto pt-1">
+<div class="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-[10px]">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+                                480 kcal
+                            </div>
+<div class="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-primary/10 text-primary-fixed-variant font-label-sm text-[10px]">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                35g P
+                            </div>
+<div class="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-secondary-container/20 text-on-secondary-container font-label-sm text-[10px]">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                                50g C
+                            </div>
+</div>
+</div>
+</article>
+<!-- Card 3: Gluten-Free Jareesh -->
+<article class="bg-surface rounded-[20px] ambient-shadow overflow-hidden flex flex-col group cursor-pointer">
+<div class="relative w-full aspect-[4/5] overflow-hidden rounded-t-[20px] bg-surface-container-high">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A modern take on traditional Jareesh, made gluten-free. A creamy, savory porridge-like dish presented in a minimalist, shallow earthy clay bowl. Garnished with caramelized onions and a drizzle of spiced oil. The composition uses generous negative space with bright, high-key lighting to emphasize its healthy, contemporary reinvention while retaining cultural authenticity." loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACH3KsMAOKJA1Iu8HLYMWnnJB2JfR73onJI4fkR39azslKfWqiPxYbEEKPvJEjF-ZxreUVPQ7fZ7D3qlsO81ufCJaTK_XShWGJ-NVUWaYYooXFsI2XXrfeokRR-53E_qnG3DKLdMig4KI0vFr8ZY8giat1qRqDOg2K6Vq-G9CXUabTJwG47t0ZWb553ameXpq5EIlgRT-nOwkVYJacK9D5_BxhYCECrdEo_EzgL1y0y5Eu3zzWl12ZPg"/>
+<!-- Scrim -->
+<div class="absolute inset-0 image-scrim rounded-t-[20px]"></div>
+<!-- Top Right Action -->
+<button aria-label="Save recipe" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-primary transition-colors z-10">
+<span class="material-symbols-outlined text-[18px]" data-weight="fill">favorite</span>
+</button>
+<!-- Bottom Left Badge -->
+<div class="absolute bottom-3 left-3 px-2 py-1 bg-surface/80 backdrop-blur-md rounded-lg flex items-center gap-1 z-10">
+<span class="material-symbols-outlined text-[12px] text-on-surface-variant">schedule</span>
+<span class="font-label-sm text-label-sm text-on-surface">50 min</span>
+</div>
+</div>
+<div class="p-3 flex flex-col gap-2">
+<h3 class="font-body-lg text-body-lg text-on-surface line-clamp-2 leading-tight">Gluten-Free Jareesh</h3>
+<!-- Macros Row -->
+<div class="flex items-center gap-1.5 flex-wrap mt-auto pt-1">
+<div class="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-[10px]">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+                                390 kcal
+                            </div>
+<div class="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-primary/10 text-primary-fixed-variant font-label-sm text-[10px]">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                18g P
+                            </div>
+<div class="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-secondary-container/20 text-on-secondary-container font-label-sm text-[10px]">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                                42g C
+                            </div>
+</div>
+</div>
+</article>
+</div>
+<!-- Column 2 -->
+<div class="staggered-col">
+<!-- Card 4: Gym Shish Tawook Bowl -->
+<article class="bg-surface rounded-[20px] ambient-shadow overflow-hidden flex flex-col group cursor-pointer">
+<div class="relative w-full aspect-[4/5] overflow-hidden rounded-t-[20px] bg-surface-container-high">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A vibrant, high-protein macro bowl featuring perfectly charred Shish Tawook chicken skewers laid over a bed of quinoa. The bowl includes colorful sides of roasted bell peppers, fresh cucumber salad, and a dollop of thick garlic yogurt. Shot from a slightly angled top-down perspective with crisp, clean daylight emphasizing freshness and athletic nutrition in a premium magazine layout." loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKmsW9WGOuiEnEuGPRaik895DEZlfhvDr_sJMaoUJuiC80DoV8TNMh6AJxodG29ZEnNnVEbh_M7nFxGoweYbgov23eL0BQxtf4caa8g7Ow1Y7uJmugLeFa4N_ELGwcC4oMbsg8aoavN-j5lTg8Zyhzq7cpWMKuK0kZY-V_h67WE6KH_Es6i5_ayjlBPVU8lTmM49MBBuGKWtXWVi1i3AqQ3xa60aIpRxmqRXzWD8ChvFnP6PrKAli_zg"/>
+<!-- Scrim -->
+<div class="absolute inset-0 image-scrim rounded-t-[20px]"></div>
+<!-- Top Right Action -->
+<button aria-label="Save recipe" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-primary transition-colors z-10">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<!-- Bottom Left Badge -->
+<div class="absolute bottom-3 left-3 px-2 py-1 bg-surface/80 backdrop-blur-md rounded-lg flex items-center gap-1 z-10">
+<span class="material-symbols-outlined text-[12px] text-on-surface-variant">schedule</span>
+<span class="font-label-sm text-label-sm text-on-surface">24 min</span>
+</div>
+</div>
+<div class="p-3 flex flex-col gap-2">
+<h3 class="font-body-lg text-body-lg text-on-surface line-clamp-2 leading-tight">Gym Shish Tawook Bowl</h3>
+<!-- Macros Row -->
+<div class="flex items-center gap-1.5 flex-wrap mt-auto pt-1">
+<div class="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-[10px]">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+                                450 kcal
+                            </div>
+<div class="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-primary/10 text-primary-fixed-variant font-label-sm text-[10px]">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                52g P
+                            </div>
+<div class="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-secondary-container/20 text-on-secondary-container font-label-sm text-[10px]">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                                30g C
+                            </div>
+</div>
+</div>
+</article>
+<!-- Card 5: Shorbat Adas -->
+<article class="bg-surface rounded-[20px] ambient-shadow overflow-hidden flex flex-col group cursor-pointer">
+<div class="relative w-full aspect-[4/5] overflow-hidden rounded-t-[20px] bg-surface-container-high">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A silky smooth, golden-yellow lentil soup (Shorbat Adas) served in an elegant matte white bowl. A subtle swirl of olive oil and a sprinkle of cumin and fresh cilantro sit on top. A wedge of lemon and toasted pita are softly blurred in the background. The aesthetic is warm, minimalist, and deeply comforting, resembling high-end culinary photography." loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKQoHFHXuErkhndGhGk3YKsH99Tt_vv_aE62cYlsha7-gzReuWyD-GvgBGHmwgUgTs85_3ORu0m6heWKs1VXsmEXHOuLcxa27n0F69qG3KLlMFIcxsdVWwIMhCQVwYlesiqU1x4eGp2WzKtocAv4Gz1ZtqJPCujy7WG50-3lCbfVbWeRZ_WgvSKMa6CNdhmidF6VDvVPKJgtetq4HXCFElPyRdavRiAbE3gmvY0F6F_OiwX0LrvVkW6A"/>
+<!-- Scrim -->
+<div class="absolute inset-0 image-scrim rounded-t-[20px]"></div>
+<!-- Top Right Action -->
+<button aria-label="Save recipe" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-primary transition-colors z-10">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<!-- Bottom Left Badge -->
+<div class="absolute bottom-3 left-3 px-2 py-1 bg-surface/80 backdrop-blur-md rounded-lg flex items-center gap-1 z-10">
+<span class="material-symbols-outlined text-[12px] text-on-surface-variant">schedule</span>
+<span class="font-label-sm text-label-sm text-on-surface">30 min</span>
+</div>
+</div>
+<div class="p-3 flex flex-col gap-2">
+<h3 class="font-body-lg text-body-lg text-on-surface line-clamp-2 leading-tight">Shorbat Adas</h3>
+<!-- Macros Row -->
+<div class="flex items-center gap-1.5 flex-wrap mt-auto pt-1">
+<div class="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-[10px]">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+                                280 kcal
+                            </div>
+<div class="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-primary/10 text-primary-fixed-variant font-label-sm text-[10px]">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                16g P
+                            </div>
+<div class="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-secondary-container/20 text-on-secondary-container font-label-sm text-[10px]">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                                40g C
+                            </div>
+</div>
+</div>
+</article>
+<!-- Card 6: Zucchini & Chicken Stew -->
+<article class="bg-surface rounded-[20px] ambient-shadow overflow-hidden flex flex-col group cursor-pointer">
+<div class="relative w-full aspect-[4/5] overflow-hidden rounded-t-[20px] bg-surface-container-high">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A rustic yet refined bowl of Mediterranean zucchini and chicken stew (Kousa). Large chunks of tender chicken breast and soft, hollowed zucchini simmered in a light, herbaceous tomato broth. The dish is presented on a textured, light sand-colored surface with a spoon resting nearby. The mood is calm, wholesome, and nutritious, captured in bright, natural light." loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvmYREQlZYGHsctKn5bX56_T7GCDuFGaTqtjQma3zgmQ4JXjdujofTvBTOjtkvgGNKhBVtgYzFhiAXG704dWszmrVxtxKIIuNp0KlHjEtb9QCjRlc98CMOxajsX1a6z2iLNuiMDg9LNBubNDSzEK0tyP4O4XCg-UWdGqOAjUaIrkORAfMSuBYNGfUFUJEE-F4FqXe6qy9oxcijkfxDIDWNnGNPtlRfceXMkpEfR_lctFZbAZ36P89P4Q"/>
+<!-- Scrim -->
+<div class="absolute inset-0 image-scrim rounded-t-[20px]"></div>
+<!-- Top Right Action -->
+<button aria-label="Save recipe" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-primary transition-colors z-10">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<!-- Bottom Left Badge -->
+<div class="absolute bottom-3 left-3 px-2 py-1 bg-surface/80 backdrop-blur-md rounded-lg flex items-center gap-1 z-10">
+<span class="material-symbols-outlined text-[12px] text-on-surface-variant">schedule</span>
+<span class="font-label-sm text-label-sm text-on-surface">40 min</span>
+</div>
+</div>
+<div class="p-3 flex flex-col gap-2">
+<h3 class="font-body-lg text-body-lg text-on-surface line-clamp-2 leading-tight">Zucchini &amp; Chicken Stew</h3>
+<!-- Macros Row -->
+<div class="flex items-center gap-1.5 flex-wrap mt-auto pt-1">
+<div class="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-[10px]">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+                                320 kcal
+                            </div>
+<div class="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-primary/10 text-primary-fixed-variant font-label-sm text-[10px]">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                38g P
+                            </div>
+<div class="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-secondary-container/20 text-on-secondary-container font-label-sm text-[10px]">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                                15g C
+                            </div>
+</div>
+</div>
+</article>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (From JSON) - Discover intent maps to "الرئيسية" or Explore equivalent, here using index 0 as Home/Discover -->
+<nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md rounded-full bg-surface-container/90 backdrop-blur-xl shadow-[0_24px_32px_-12px_rgba(14,92,67,0.08)] z-50 flex justify-around items-center px-2 py-2 md:hidden">
+<!-- Active Tab (Discover/Home mapped to الرئيسية) -->
+<a class="flex flex-col items-center justify-center bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container rounded-full px-5 py-2.5 active:scale-90 transition-all duration-300 cubic-bezier(0.34, 1.56, 0.64, 1)" href="#">
+<span class="material-symbols-outlined" data-weight="fill">home</span>
+<span class="font-label-bold text-label-bold mt-1 text-[10px]">الرئيسية</span>
+</a>
+<!-- Inactive Tabs -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-2 hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-all duration-300 cubic-bezier(0.34, 1.56, 0.64, 1)" href="#">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="font-label-bold text-label-bold mt-1 text-[10px]">خطتي</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-2 hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-all duration-300 cubic-bezier(0.34, 1.56, 0.64, 1)" href="#">
+<span class="material-symbols-outlined">shopping_basket</span>
+<span class="font-label-bold text-label-bold mt-1 text-[10px]">المقاضي</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-2 hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-all duration-300 cubic-bezier(0.34, 1.56, 0.64, 1)" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-bold text-label-bold mt-1 text-[10px]">حسابي</span>
+</a>
+</nav>
+</body></html>
